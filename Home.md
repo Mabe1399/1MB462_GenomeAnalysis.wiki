@@ -4,7 +4,8 @@
 ### Type of sample
 ### Type of data
 ## Project Planning
-![+ Mind Map](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/f8889c35-7a13-4e5b-8625-28081ba921df)
+![+ Flowchart](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/8f5ea076-985c-4046-aaca-c049207bd3ee)
+
 ### Softwares
 ### Time frame
 ### Data management
