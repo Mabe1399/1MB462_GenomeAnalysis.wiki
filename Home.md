@@ -1,8 +1,27 @@
 # 1MB462 Genome Analysis Project 
-## Overview of the project 
+## Overview of the project
+
+The Genome Analysis project aim to get familiar with bioinformatics tools and methods commonly used in nowadays research by re-analyzing data and re-evaluating the biological conclusions made in a selected recent scientific paper.
+
+The article which the project is based on is the __paper III__ : 
+
+__Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico “dead zone”__ by J. Cameron Thrash _and all._ published on September 12, 2017.
+
+Which aim to use a metagenomic approach to assemble the genomes of uncultivated cosmopolitan bacterioplankton lineages found in the largest "dead zone" (region with dissolved oxygen concentrations below 2mg/liter) in the northern Gulf of Mexico and assess metabolic activity using metatranscriptomic data. 
+
 ### Goals
+
+The Goal of the project is to be able to realise a set of analysis included in the paper and be able to assess metabolic activity in different assembled bacterioplankton genomes lineages located in different areas of the "Dead zone". 
+
 ### Type of sample
+
+In the original study, they collected 6 samples from hypoxic and oxic environments in the northern of the Gulf of Mexico. In this project, only 2 samples are being used due to running time limitations (Dataset taken from the samples are too big for running analysis in the project actual time frame). Therefore, the samples used are (Click to access The SRA of the sample).
+
+
 ### Type of data
+
+The data collected by the samples are mainly sequences data (DNA and RNA). The metagenomic and metatranscriptomic data were sequenced separately using Illumina HiSeq 2000 (see details on data). As said above, This project uses only a subset of the original data ( ) to reduce running time. 
+
 ## Project Planning
 ![+ Flowchart-3](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9ffdbf26-9ff3-412f-a659-72edd36de851)
 
