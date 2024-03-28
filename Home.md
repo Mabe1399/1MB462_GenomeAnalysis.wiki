@@ -45,7 +45,7 @@ The data collected by the samples are mainly sequences data (DNA and RNA). The m
 
  | Days | Process | Status | Softwares | Estimated Time |
  | :---: | :---: | :---: | :---: | :---: |
- | 27/03 | Project Plan | Completed | Github | 4h |
+ | 27/03 | Project Plan | Complete | Github | 4h |
  | 08/04 | Trimming + Quality Control | Incomplete | Trimmomatic/FastQC | 4h |
  | 12/04 | Metagenomic Assembly + evaluation | Incomplete | Megahit/Quast | 4h |
  | 16/04 | DNA Mapping | Incomplete | BWA | 4h |
