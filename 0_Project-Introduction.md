@@ -82,7 +82,8 @@ _Table 3: List of the softwares used in the project_
  | 13/05 | Extra Analysis | Optional | --- | 4h |
  | 15/05 | Wiki | Incomplete | Github | 4h |
 
-_Table 4: Time Frame of the different steps in 
+_Table 4: Time Frame of the different steps in the Project with checkpoints date._
+
 ### Data management
 ![Untitled](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9a769c4f-ae80-480e-a371-8d846efdeb86)
 
