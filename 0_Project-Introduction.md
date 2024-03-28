@@ -31,21 +31,21 @@ _Table 1: Table of the samples information (more information are found in clicki
 The data collected by the samples are mainly sequences data (DNA and RNA). The metagenomic and metatranscriptomic data were sequenced separately using Illumina HiSeq 2000 (see details on data). As said above, This project uses only a subset of the original data (D1 and D3 location) to reduce running time.  
 
 Table containing the Data detail (see details by clicking the SRA identifiers).
-| SRA Identifiers | Name | Instrument | Related Biosample Identifiers |
-| :---: | :---: | :---: | :---: |
-| [SRR4342137](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342137) | Site-D1-RNA | Illumina HiSeq 2000 | SAMN05791321 |
-| [SRR4342129](https://www.ncbi.nlm.nih.gov/sra/SRX2209184) | Site-D1-DNA | Illumina HiSeq 2000 | SAMN05791315 |
-| [SRR4342139](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342139) | Site-D3-RNA | Illumina HiSeq 2000 | SAMN05791323 |
-| [SRR4342133](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342133) | Site-D3-DNA | Illumina HiSeq 2000 | SAMN05791317 |
+| SRA Identifiers | Name | Instrument | Layout | Related Biosample Identifiers |
+| :---: | :---: | :---: | :---: | :---: |
+| [SRR4342137](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342137) | Site-D1-RNA | Illumina HiSeq 2000 | PAIRED | SAMN05791321 |
+| [SRR4342129](https://www.ncbi.nlm.nih.gov/sra/SRX2209184) | Site-D1-DNA | Illumina HiSeq 2000 | PAIRED | SAMN05791315 |
+| [SRR4342139](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342139) | Site-D3-RNA | Illumina HiSeq 2000 | PAIRED | SAMN05791323 |
+| [SRR4342133](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342133) | Site-D3-DNA | Illumina HiSeq 2000 | PAIRED | SAMN05791317 |
 
 _Table 2: Table containing the Data detail (see details by clicking the SRA identifiers)._
 
 ## Project Planning
 
-Due to the many analysis contained in the project, a plan with details on the analysis realised (see flowchart), the software (see Table 3) used and the time frame (see Table 4) has been made to be able to follow the correct procedure. Additionally, a Data management plan was also made due to data space limitation (explained above). 
+Due to the many analysis contained in the project, a plan with details on the analysis realised (see Flowchart 1), the software (see Table 3) used and the time frame (see Table 4) has been made to be able to follow the correct procedure. Additionally, a Data management plan was also made due to data space limitation (explained above). 
 
-![+ Flowchart-3](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9ffdbf26-9ff3-412f-a659-72edd36de851)
-_Flowchart: Represent the workflow of the project with raw data (white), basic analysis (yellow), quality controls (blue) and extra analysis (red)._
+![+ Flowchart-4](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/03c56278-de48-431f-aa2a-25adbd0266fe)
+_Flowchart 1: Represent the workflow of the project with raw data (white), basic analysis (yellow), quality controls (blue) and extra analysis (red)._
 
 ### Softwares
 
@@ -62,6 +62,7 @@ _Flowchart: Represent the workflow of the project with raw data (white), basic a
  | Phylophlan | Phylogenetic Placement | ~6h | 2 cores | https://github.com/biobakery/phylophlan/wiki |
  | Htseq | Differential Expression | --- | --- | https://htseq.readthedocs.io/en/release_0.9.1/count.html#count |
  | featureCounts | Differential expression | --- | --- | https://subread.sourceforge.net/SubreadUsersGuide.pdf |
+ | eggNOGmapper | Extra analysis (extra orthologs info after Annotation) | ~24h | 2 cores | https://github.com/eggnogdb/eggnog-mapper/wiki/ |
 
 _Table 3: List of the softwares used in the project_
 
@@ -76,7 +77,7 @@ _Table 3: List of the softwares used in the project_
  | 18/04 | Binning | Incomplete | Metabat | 4h |
  | 23/04 | Bin quality assessment + Annotation | Incomplete | CheckM/Prokkar | 4h | 
  | 25/04 | RNA Mapping + Analysis of Activity  | Incomplete | BWA/Htseq | 4h |
- | 02/05 | Extra Analysis (Analysis of Expression) | Optional | FeatureCount | 4h |
+ | 02/05 | Extra Analysis (Analysis of Expression) | Optional | eggNOGmapper/FeatureCount | 4h |
  | 06/05 | Extra Analysis (Abundance of Bins) | Optional | BWA/Htseq | 4h |
  | 08/05 | Phylogeny | Incomplete | Phylophlan | 4h |
  | 13/05 | Extra Analysis | Optional | --- | 4h |
@@ -85,5 +86,8 @@ _Table 3: List of the softwares used in the project_
 _Table 4: Time Frame of the different steps in the Project with checkpoints date._
 
 ### Data management
-![Untitled](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9a769c4f-ae80-480e-a371-8d846efdeb86)
 
+As explained above, the project use and create humongous data which has to be properly handled. For such reason a data management plan was created following multiple directives. The overall structure of the directory has to be organised properly (see Flowchart 2). 
+
+![Untitled](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9a769c4f-ae80-480e-a371-8d846efdeb86)
+_Flowchart 2: Data management flowchart with Folder (Blue), file (green/losange) and symbolic link (light blue)._
