@@ -17,13 +17,14 @@ The Goal of the project is to be able to realise a set of analysis included in t
 
 In the original study, they collected 6 samples from hypoxic and oxic environments in the northern of the Gulf of Mexico. In this project, only 2 samples are being used due to running time limitations (Dataset taken from the samples are too big for running analysis in the project actual time frame). Therefore, the samples used are in site D1 and D3.
  
-Table of the samples information (more information are found in clicking the Identifiers).
 | Biosample Identifier | Type | Location | Environment |
 | :---: | :---: | :---: | :---: |
 | [SAMN05791321](https://www.ncbi.nlm.nih.gov/biosample/5791321) | RNA | D1 | Oxic |
 | [SAMN05791315](https://www.ncbi.nlm.nih.gov/biosample/5791315) | DNA | D1 | Oxic |
 | [SAMN05791323 ](https://www.ncbi.nlm.nih.gov/biosample/5791323) | RNA | D3 | Hypoxic |
 | [SAMN05791317](https://www.ncbi.nlm.nih.gov/biosample/5791317) | DNA | D3 | Hypoxic |
+
+_Table 1: Table of the samples information (more information are found in clicking the Identifiers)._
 
 ### Type of data
 
@@ -37,8 +38,14 @@ Table containing the Data detail (see details by clicking the SRA identifiers).
 | [SRR4342139](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342139) | Site-D3-RNA | Illumina HiSeq 2000 | SAMN05791323 |
 | [SRR4342133](https://www.ncbi.nlm.nih.gov/sra/?term=SRR4342133) | Site-D3-DNA | Illumina HiSeq 2000 | SAMN05791317 |
 
+_Table 2: Table containing the Data detail (see details by clicking the SRA identifiers)._
+
 ## Project Planning
+
+Due to the many analysis contained in the project, a plan with details on the analysis realised (see flowchart), the software (see Table 3) used and the time frame (see Table 4) has been made to be able to follow the correct procedure. Additionally, a Data management plan was also made due to data space limitation (explained above). 
+
 ![+ Flowchart-3](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9ffdbf26-9ff3-412f-a659-72edd36de851)
+_Flowchart: Represent the workflow of the project with raw data (white), basic analysis (yellow), quality controls (blue) and extra analysis (red)._
 
 ### Softwares
 
@@ -56,6 +63,8 @@ Table containing the Data detail (see details by clicking the SRA identifiers).
  | Htseq | Differential Expression | --- | --- | https://htseq.readthedocs.io/en/release_0.9.1/count.html#count |
  | featureCounts | Differential expression | --- | --- | https://subread.sourceforge.net/SubreadUsersGuide.pdf |
 
+_Table 3: List of the softwares used in the project_
+
 ### Time frame
 
  | Days | Process | Status | Softwares | Estimated Time |
@@ -72,6 +81,8 @@ Table containing the Data detail (see details by clicking the SRA identifiers).
  | 08/05 | Phylogeny | Incomplete | Phylophlan | 4h |
  | 13/05 | Extra Analysis | Optional | --- | 4h |
  | 15/05 | Wiki | Incomplete | Github | 4h |
+
+_Table 4: Time Frame of the different steps in 
 ### Data management
 ![Untitled](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/9a769c4f-ae80-480e-a371-8d846efdeb86)
 
