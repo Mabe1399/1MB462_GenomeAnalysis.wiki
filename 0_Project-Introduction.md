@@ -71,7 +71,7 @@ _Table 3: List of the softwares used in the project_
  | Days | Process | Status | Softwares | Estimated Time |
  | :---: | :---: | :---: | :---: | :---: |
  | 27/03 | Project Plan | Complete | Github | 4h |
- | 08/04 | Trimming + Quality Control | Incomplete | Trimmomatic/FastQC | 4h |
+ | 08/04 | Trimming + Quality Control | Complete | Trimmomatic/FastQC | 4h |
  | 12/04 | Metagenomic Assembly + evaluation | Incomplete | Megahit/Quast | 4h |
  | 16/04 | DNA Mapping | Incomplete | BWA | 4h |
  | 18/04 | Binning | Incomplete | Metabat | 4h |
