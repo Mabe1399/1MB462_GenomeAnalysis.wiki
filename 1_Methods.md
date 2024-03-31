@@ -14,5 +14,11 @@
 
 ## DNA Mapping (BWA)
 
-## Binning (Megabit)
+## Binning (Metabat)
+
+## Binning Evaluation (CheckM)
+
+# Functional Annotation (Prokkar) 
+
+# Phylogenetic Placement (Phylophlan)
 
