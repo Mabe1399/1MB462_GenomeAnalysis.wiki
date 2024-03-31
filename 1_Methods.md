@@ -2,6 +2,14 @@
  
 ## Reads Quality Control Before Trimming (FastQC + MultiQC)
 
+
+```
+# DNA trimmed quality control
+fastqc -o ~/1MB462_GenomeAnalysis/02_Preprocessing/Quality_Control/DNA_Trimmed \
+-t 2 ~/1MB462_GenomeAnalysis/01_Raw_Data/DNA_trimmed/*.trimmed.fastq.gz
+
+multiqc ~/1MB462_GenomeAnalysis/02_Preprocessing/Quality_Control/DNA_Trimmed -p
+```
 ## Trimming (Trimmomatic)
 
 # Metagenome Assembly
