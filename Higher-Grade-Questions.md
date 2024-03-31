@@ -4,22 +4,52 @@ See Below the questions with answers
 
 ## Reads quality control
 
-1. What is the structure of a FASTQ file? How is the quality of the data stored in
-the FASTQ files and how are paired reads identified?
-2. What is read preprocessing?
-3. What parameters are of interest when looking into read quality?
-4. How is the quality of your data?
-5. How important is read preprocessing for downstream analyses and why?
-6. What can generate the “fails” in FastQC that you observe in your data? Can
-these cause any problems during subsequent analyses?
+__1. What is the structure of a FASTQ file? How is the quality of the data stored in
+the FASTQ files and how are paired reads identified?__
+
+The file is constituted by the sequence identifier, the sequence, the quality score identifier line and the quality score for the sequence (in ASCII characters). 
+
+Example:
+@SRR039902.sra.1
+GATAAGTGGCAAATATAACTATCGTATGCCGTCT
++SRR039902.sra.1
+IIIIIIIIIIIIIIIIIIIIIIIII3I0I<I4II
+
+The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). If P is the error probability, then: P = 10-Q/10 Q = -10 log10(P).
+
+If the data is paired, a second file is created with the reverse reads, containing the same headers in the same order.
+
+__2. What is read preprocessing?__
+
+Read preprocessing is the process of checking and improving quality of the reads for subsequent analysis
+
+__3. What parameters are of interest when looking into read quality?__
+
+* GC content 
+* Quality score 
+* Sequence length 
+* Adapter content 
+* N content 
+
+__4. How is the quality of your data?__
+
+
+
+__5. How important is read preprocessing for downstream analyses and why?__
+
+__6. What can generate the “fails” in FastQC that you observe in your data? Can
+these cause any problems during subsequent analyses?__
 
 ## Reads preprocessing
 
-7. How many reads have been discarded after trimming?
-8. How can this affect your future analyses and results?
-9. How is the quality of your data after trimming?
-10. What quality threshold did you choose for the leading/trailing/slidingwindow
-parameters, and why?
+__7. How many reads have been discarded after trimming?__
+
+__8. How can this affect your future analyses and results?__
+
+__9. How is the quality of your data after trimming?__
+
+__10. What quality threshold did you choose for the leading/trailing/slidingwindow
+parameters, and why?__
 
 ## Genome and Metagenome Assembly
 
