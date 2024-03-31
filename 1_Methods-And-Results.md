@@ -1,6 +1,6 @@
 This page summarise the methodology used during the project with a focus on __the parameters__ used in the different software but also a short __biological explanation__ and reasoning of using said parameters.
 
-The Content is organised following __the Project plan__ ([see Introductions](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/0_Project-Introduction)).
+The Content is organised following __the Project plan__ ([see Project Plan](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/0_Project-Introduction#project-planning)).
 
 # Preprocessing
 
