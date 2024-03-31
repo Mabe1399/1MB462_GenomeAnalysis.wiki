@@ -33,7 +33,7 @@ __3. What parameters are of interest when looking into read quality?__
 
 __4. How is the quality of your data?__
 
-
+for full detail ([see Methods and Results](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/1_Methods-And-Results#reads-quality-control-before-trimming-fastqc--multiqc))
 
 __5. How important is read preprocessing for downstream analyses and why?__
 
