@@ -1,1 +1,18 @@
-# Reads Quality Control Before Trimming
+# Preprocessing
+ 
+## Reads Quality Control Before Trimming (FastQC + MultiQC)
+
+## Trimming (Trimmomatic)
+
+# Metagenome Assembly
+
+## Assembly (Megahit)
+
+## Assembly Evaluation (Quast)
+
+# Binning
+
+## DNA Mapping (BWA)
+
+## Binning (Megabit)
+
