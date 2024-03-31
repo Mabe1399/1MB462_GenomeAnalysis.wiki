@@ -1,6 +1,6 @@
 This page summarise the methodology used during the project with a focus on __the parameters__ used in the different software but also a short __biological explanation__ and reasoning of using said parameters.
 
-The Content is organised following __the Project plan__ (see [Introductions](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/0_Project-Introduction)).
+The Content is organised following __the Project plan__ ([see Introductions](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/0_Project-Introduction)).
 
 # Preprocessing
 
@@ -29,9 +29,16 @@ fastqc -o ~/1MB462_GenomeAnalysis/02_Preprocessing/Quality_Control/DNA_Trimmed \
 multiqc ~/1MB462_GenomeAnalysis/02_Preprocessing/Quality_Control/DNA_Trimmed -p
 ```
 
-The actual script can be found here (see script).
+The actual script can be found here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/main/scripts/02_Quality_Control_Before_RNA_Trimming_script.sh)).
+
+The Quality Control as been realised in the already trimmed DNA and the Non-trimmed RNA Which gave us the following result: 
+
+__DNA trimmed:__
+
+
 
 ## Trimming (Trimmomatic)
+
 
 # Metagenome Assembly
 
