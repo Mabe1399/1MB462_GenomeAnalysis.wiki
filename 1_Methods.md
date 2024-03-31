@@ -1,3 +1,7 @@
+This page summarise the methodology used during the project with a focus on the parameters used in the different software but also a short biological explanation and reasoning of using said parameters.
+
+The Content is organised following the Project plan (see Introductions).
+
 # Preprocessing
  
 ## Reads Quality Control Before Trimming (FastQC + MultiQC)
