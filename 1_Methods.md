@@ -35,6 +35,11 @@ The Quality Control as been realised in the already trimmed DNA and the Non-trim
 
 __DNA trimmed:__
 
+Knowing that the DNA has been already trimmed we can assume that there is nothing more to do but also that his result can be used as example to compare with the non-trimmed RNA.
+
+The Quality statues ([see Multi report](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/main/02_Preprocessing/Quality_Control/DNA_Trimmed/multiqc_report.html)), indicate mostly normal Data except the GC content per sequence (slightly abnormal) and the sequence length distribution (very unusual). These both have been looked more closely:
+
+
 
 
 ## Trimming (Trimmomatic)
