@@ -30,7 +30,7 @@
 
 # Extra Analysis 
 
-# Abundance of different organisms/bins
+## Abundance of different organisms/bins
 
-# Analysis of expression data of chosen gene groups 
+## Analysis of expression data of chosen gene groups 
 
