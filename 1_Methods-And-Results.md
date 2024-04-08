@@ -77,7 +77,22 @@ ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING
 
 ## Assembly (Megahit)
 
+```
+# Run Metagenomic Assembly 
+megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 \
+-1 ${DNA_Trimmed}/Site_D1_DNA_1.paired.trimmed.fastq.gz \
+-2 ${DNA_Trimmed}/Site_D1_DNA_2.paired.trimmed.fastq.gz \
+-o ${Output}/Assembly/Site_D1_Assembly/
+```
+
 ## Assembly Evaluation (Quast)
+
+```
+# Run the assembly evalution 
+
+metaquast.py ${Output}/Assembly/Site_D1_Assembly/final.contigs.fa \
+-o ${Output}/Assembly_Evaluation/Site_D1_Evaluation -threads 2
+```
 
 # Binning
 
