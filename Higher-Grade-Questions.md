@@ -108,15 +108,6 @@ the same number of features as the authors? How do they differ?
 How would you tackle that problem?
 34. How can you evaluate the quality of the obtained functional annotation?
 
-## Homology search
-
-35. What available variants of Blast+ are out there and what type of
-query/database do they use?
-36. How relevant is the output format that you choose?
-37. What is the e-value and the bitscore? How do they relate to your database’s
-size? Do we expect low or high values of e-values and bitscores for the best
-blast matches?
-
 ## Phylogenetic placement
 
 38. How precise are the taxonomic IDs you got?
