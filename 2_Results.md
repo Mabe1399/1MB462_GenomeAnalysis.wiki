@@ -25,17 +25,14 @@ In this case, the plot seems to represent a bivariate normal distribution which 
 ![mqc_fastqc_sequence_length_distribution_plot_1](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/437852b4-2326-437f-9f68-0f4c91ab688d)
 _Plot 4: Sequence length distribution_
 
-
 Knowing that the DNA has been already trimmed we can assume that there is nothing more to do but also that his result can be used as example to compare with the non-trimmed RNA.
 
 ## Trimming
+
 # Metagenome Assembly
-## Assembly
-## Assembly Evaluation
+
 # Binning
-## DNA Mapping
-## Binning
-## Binning Evaluation
+
 # Functional Annotation
 # Analysis of Expression level in different Bins/Taxa
 # Phylogenetic Placement 
