@@ -33,23 +33,35 @@ __3. What parameters are of interest when looking into read quality?__
 
 __4. How is the quality of your data?__
 
-for full detail ([see Methods and Results](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/1_Methods-And-Results#reads-quality-control-before-trimming-fastqc--multiqc))
+for full detail (see Results)
 
 __5. How important is read preprocessing for downstream analyses and why?__
 
+Read preprocessing is an important step for further analyses. By removing low quality reads, it increases accuracy and reliability for further analyses as Assemblies for example.
+
 __6. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?__
+
+The "fails" could be made by different reasons like sample type (our case metagenomic data), which in the different analysis the "success" expected result like the GC content curve is based on different data content. (for project result detail see Result)
 
 ## Reads preprocessing
 
 __7. How many reads have been discarded after trimming?__
 
+
+
 __8. How can this affect your future analyses and results?__
+
+
 
 __9. How is the quality of your data after trimming?__
 
+
+
 __10. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?__
+
+
 
 ## Genome and Metagenome Assembly
 
