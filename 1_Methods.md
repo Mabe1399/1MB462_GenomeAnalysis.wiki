@@ -1,10 +1,10 @@
-This page summarise the methodology used during the project with a focus on __the parameters__ used in the different software but also a short __biological explanation__ and reasoning of using said parameters.
+This page summarise the methodology used during the project with a focus on __the parameters__ used in the different software.
 
 The Content is organised following __the Project plan__ ([see Project Plan](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/0_Project-Introduction#project-planning)).
 
 # Preprocessing
 
-The first step in the project is the preprocessing Which means checking the quality of our data and also , if necessary, increase the quality of our data by trimming it.
+The first step in the project is the preprocessing Which means checking the quality of our data and also, if necessary, increase the quality of our data by trimming it.
  
 ## Reads Quality Control Before Trimming (FastQC + MultiQC)
 
@@ -33,8 +33,17 @@ The actual script can be found here ([see script](https://github.com/Mabe1399/1M
 
 ## Trimming (Trimmomatic)
 
-The following part of the 
+The following part of the preprocessing is the trimming. The trimming consist of cutting out different part of the sequences to increase their quality (adapters and low quality reads). The project provides trimmed DNA reads but also untrimmed RNA reads, which will be trimmed using the Trimmomatic software.
 
+The parameter used were: 
+* Paired-end mode (PE)
+* ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
+* LEADING:3
+* TRAILING:3
+* SLIDINGWINDOW:4:15
+* MINLEN:36
+
+Below is an example of the code used:
 ```
 # Run the trimming software for site_D1_RNA
 
@@ -47,10 +56,23 @@ java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.paired.trimmed.fastq.gz \
 ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/02_Trimming_RNA_and_Quality%20Control_script.sh))
+
 # Metagenome Assembly
+
+The next step of the project plan consist of realising a metagenomic Assembly of the DNA reads using megahit as Assembler and Evaluate the Quality of the contigs produced.
 
 ## Assembly (Megahit)
 
+The Assembly strategy chosen in this project was a single-sample metagenomic assembly, Which differ from the paper protocol. The choice of single-sample assembly was based on preserving specificity in sample contigs due to the high environmental divergence in the sample (oxic/hypoxic).
+
+The parameter used were:
+* --kmin-1pass
+* --k-min 65
+* --k-max 105
+* --k-step 10
+
+Below is an example of the code used:
 ```
 # Run Metagenomic Assembly 
 megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 \
@@ -59,14 +81,23 @@ megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 \
 -o ${Output}/Assembly/Site_D1_Assembly/
 ```
 
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/03_MetagenomeAssembly_script.sh))
+
 ## Assembly Evaluation (Quast)
 
+An evaluation is then realised to check the quality by getting some statistics with the number of contigs, length of Assembly, N50, etc.
+
+The software used for the evaluation is MetaQuast from Quast wich specialised in handling metagenomic data. For this analyse only the contigs are needed.
+
+Below is an example of the code used:
 ```
 # Run the assembly evalution 
 
 metaquast.py ${Output}/Assembly/Site_D1_Assembly/final.contigs.fa \
 -o ${Output}/Assembly_Evaluation/Site_D1_Evaluation -threads 2
 ```
+
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/03_MetagenomeAssembly_script.sh))
 
 # Binning
 
