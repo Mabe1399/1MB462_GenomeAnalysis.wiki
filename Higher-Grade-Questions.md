@@ -48,11 +48,17 @@ The "fails" could be made by different reasons like sample type (our case metage
 
 __7. How many reads have been discarded after trimming?__
 
-
+|  | Site D1 RNA | Site D2 RNA |
+| :---: | :---: | :---: | 
+| Input Read pair | 1 304 686 | 1 213 040 |
+| Both Surviving | | |
+| Forward Only Surviving | | |
+| Reverse Only Surviving | | |
+| Dropped | | |
 
 __8. How can this affect your future analyses and results?__
 
-
+The trimming of the RNA is reducing the number of reads, which lead to reduce the coverage, however the quality is increased. This will lead to a better mapping quality.
 
 __9. How is the quality of your data after trimming?__
 
@@ -65,22 +71,31 @@ parameters, and why?__
 
 ## Genome and Metagenome Assembly
 
-11. What does it mean to assemble genomic reads and what should the output
-be?
-12. What information can you get from the plots and reports given by the
-assembler (if you get any)?
-13. What intermediate steps generate informative output about the assembly?
-14. How many contigs do you expect? How many do you obtain?
-15. What are “contigs”, “unitigs” and “scaffolds”?
-16. What are the k-mers? What are the problems and benefits of choosing a
-small or a large k-mer?
-17. Some assemblers can include a read-correction step before doing the
-assembly. What is this step doing?
-18. Do you expect the same result between different assemblers, for the same
-data?
-19. What does it mean that coverage of a genome is 98% at depth of 40X?
-20. Would you expect to see other letters than A, T, G, C in the DNA sequence of
-an assembly? If so, what would they mean?
+__11. What does it mean to assemble genomic reads and what should the output
+be?__
+
+__12. What information can you get from the plots and reports given by the
+assembler (if you get any)?__
+
+__13. What intermediate steps generate informative output about the assembly?__
+
+__14. How many contigs do you expect? How many do you obtain?__
+
+__15. What are “contigs”, “unitigs” and “scaffolds”?__
+
+__16. What are the k-mers? What are the problems and benefits of choosing a
+small or a large k-mer?__
+
+__17. Some assemblers can include a read-correction step before doing the
+assembly. What is this step doing?__
+
+__18. Do you expect the same result between different assemblers, for the same
+data?__
+
+__19. What does it mean that coverage of a genome is 98% at depth of 40X?__
+
+__20. Would you expect to see other letters than A, T, G, C in the DNA sequence of
+an assembly? If so, what would they mean?__
 
 ## Assembly evaluation
 
