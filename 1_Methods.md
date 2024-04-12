@@ -38,10 +38,10 @@ The following part of the preprocessing is the trimming. The trimming consist of
 The parameter used were: 
 * Paired-end mode (PE)
 * ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
-* LEADING:3
-* TRAILING:3
+* LEADING:20
+* TRAILING:20
 * SLIDINGWINDOW:4:15
-* MINLEN:36
+* MINLEN:50
 
 Below is an example of the code used:
 ```
@@ -54,7 +54,7 @@ java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_1.unpaired.trimmed.fastq.gz \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.paired.trimmed.fastq.gz \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.unpaired.trimmed.fastq.gz \
-ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 LEADING:20 TRAILING:20 SLIDINGWINDOW:4:15 MINLEN:50
 ```
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/02_Trimming_RNA_and_Quality%20Control_script.sh))
 
