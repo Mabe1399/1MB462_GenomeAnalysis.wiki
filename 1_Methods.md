@@ -50,10 +50,10 @@ Below is an example of the code used:
 java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 \
 -trimlog ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA.trimlog \
 -basein ~/1MB462_GenomeAnalysis/01_Raw_Data/RNA_untrimmed/Site_D1_RNA_1.fastq.gz \
-~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_1.unpaired.trimmed.fastq.gz \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_1.paired.trimmed.fastq.gz \
-~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.unpaired.trimmed.fastq.gz \
+~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_1.unpaired.trimmed.fastq.gz \
 ~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.paired.trimmed.fastq.gz \
+~/1MB462_GenomeAnalysis/02_Preprocessing/Trimming/Site_D1_RNA_2.unpaired.trimmed.fastq.gz \
 ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/02_Trimming_RNA_and_Quality%20Control_script.sh))
@@ -76,9 +76,11 @@ Below is an example of the code used:
 ```
 # Run Metagenomic Assembly 
 megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 \
--1 ${DNA_Trimmed}/Site_D1_DNA_1.paired.trimmed.fastq.gz \
--2 ${DNA_Trimmed}/Site_D1_DNA_2.paired.trimmed.fastq.gz \
--o ${Output}/Assembly/Site_D1_Assembly/
+-1 ${DNA_Trimmed}/Site_D1_DNA_1.paired.trimmed.fastq.gz,\
+${DNA_Trimmed}/Site_D3_DNA_1.paired.trimmed.fastq.gz \
+-2 ${DNA_Trimmed}/Site_D1_DNA_2.paired.trimmed.fastq.gz,\
+${DNA_Trimmed}/Site_D3_DNA_2.paired.trimmed.fastq.gz \
+-o ${Output}/Assembly/Combined_Assembly/
 ```
 
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/03_MetagenomeAssembly_script.sh))
@@ -93,8 +95,8 @@ Below is an example of the code used:
 ```
 # Run the assembly evalution 
 
-metaquast.py ${Output}/Assembly/Site_D1_Assembly/final.contigs.fa \
--o ${Output}/Assembly_Evaluation/Site_D1_Evaluation -threads 2
+metaquast.py ${Output}/Assembly/Combined_Assembly/final.contigs.fa \
+-o ${Output}/Assembly_Evaluation/Combined_Evaluation -threads 2
 ```
 
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/03_MetagenomeAssembly_script.sh))
