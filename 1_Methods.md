@@ -99,11 +99,29 @@ metaquast.py ${Output}/Assembly/Combined_Assembly/final.contigs.fa \
 -o ${Output}/Assembly_Evaluation/Combined_Evaluation -threads 2
 ```
 
-The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/320481f2422cb4cf212f341f760166b49f1fa752/scripts/03_MetagenomeAssembly_script.sh))
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/1be80ca82de53f0392785a0a2f2bd559fad3a4fb/scripts/03_MetagenomeAssembly_combined_script.sh))
 
 # Binning
 
+
 ## DNA Mapping (BWA)
+
+
+Below is an example of the code used:
+```
+# Run the DNA alignement
+
+bwa mem -t 2 $tmpdir/Data/final.contigs.fa -p \
+${Raw_DNA}/Site_D3_DNA_1.paired.trimmed.fastq.gz \
+${Raw_DNA}/Site_D3_DNA_2.paired.trimmed.fastq.gz > $tmpdir/Combined_DNA_Raw_mapping_D3.sam
+
+# Run Samtools to create BAM file
+
+samtools sort $tmpdir/Combined_DNA_Raw_mapping_D3.sam \
+-o $tmpdir/Combined_DNA_Sorted_mapping_D3.bam
+```
+
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/1be80ca82de53f0392785a0a2f2bd559fad3a4fb/scripts/04_DNA_Mapping_Combined_script.sh))
 
 ## Binning (Metabat)
 
