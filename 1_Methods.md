@@ -125,8 +125,30 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 ## Binning (Metabat)
 
+```
+# Run the binning software
+# Create the depth files 
+
+jgi_summarize_bam_contig_depths --outputDepth depth_Combined.txt \
+${Mapped_DNA}/Combined_DNA_Sorted_mapping_D1.bam \
+${Mapped_DNA}/Combined_DNA_Sorted_mapping_D3.bam
+
+# Run MetaBat  
+
+metabat2 -t 2 -i ${DNA_assembly}/Combined_Assembly/final.contigs.fa \
+-a ${Output}/Bins/depth_Combined.txt -o ${Output}/Bins
+
+```
+
 ## Binning Evaluation (CheckM)
 
+```
+# Check Quality
+
+checkm lineage_wf -t 4 -x fa --reduced_tree $tmpdir/Bins/ \
+$tmpdir/Results
+
+```
 # Functional Annotation (Prokkar) 
 
 # Analysis of Expression level in different Bins/Taxa
