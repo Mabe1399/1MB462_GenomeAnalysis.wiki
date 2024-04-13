@@ -64,7 +64,16 @@ The next step of the project plan consist of realising a metagenomic Assembly of
 
 ## Assembly (Megahit)
 
-The Assembly strategy chosen in this project was a single-sample metagenomic assembly, Which differ from the paper protocol. The choice of single-sample assembly was based on preserving specificity in sample contigs due to the high environmental divergence in the sample (oxic/hypoxic).
+A metagonomic assembly consist of assembling the DNA reads into contigs which theoretically each of them should represent the different species genomes found in the samples. The Assembler used in the Project is Megahit, an assembler specifically designed to deal with large and complex metagenomic data using a succinct de Bruijn graphs (compressed version of the de Bruijn graph). 
+A detailed explanation of the Megahit Assembler is seen in the result ([see Result](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#metagenome-assembly)).
+
+To assess the best way to make the assembly, two different methods have been realised:
+
+* A co-Assembly, which pool all the samples DNA reads (Site D1 and D3) in the same Assembly which increase the number of reads used.
+
+* Two single Assembly, which allows to keep specificity by samples especially environment (oxic/hypoxic) specific strains but have lower number of reads to work with.
+
+Both methods were used using the same parameters.
 
 The parameter used were:
 * --kmin-1pass
@@ -87,9 +96,15 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 ## Assembly Evaluation (Quast)
 
-An evaluation is then realised to check the quality by getting some statistics with the number of contigs, length of Assembly, N50, etc.
+After the Assembly, an evaluation is then realised to check the quality and compare between the best methodology by getting some statistics with the number of contigs, length of Assembly, N50, etc.
 
 The software used for the evaluation is MetaQuast from Quast wich specialised in handling metagenomic data. For this analyse only the contigs are needed.
+
+The parameters used were:
+
+* Assembled contigs: final.contigs.fa
+* -t number of threads (core): 2
+* -o output path
 
 Below is an example of the code used:
 ```
@@ -103,9 +118,22 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 # Binning
 
+After Assembling the contigs in the metagenomic assembly and comparing the two different methodology the co-Assembled Assembly has been selected ([see results](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#metagenome-assembly)). 
+
+A binning has to be made to separate the different contigs in bins which can theoretically represent species found in the samples.
 
 ## DNA Mapping (BWA)
 
+Before realising the Binning, some complement information has to be assessed to increase the accuracy of the binning like coverage (Depth) of the reads. 
+
+To do so, a DNA Mapping (reads against the Assembled contigs) has been made.
+
+The parameters used were:
+
+* -i Assembled contigs: final.contigs.fa
+* -i DNA reads: Raw Data
+* -t number of threads (core): 2
+* -o output path: sam file then converted to bam
 
 Below is an example of the code used:
 ```
@@ -125,6 +153,23 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 ## Binning (Metabat)
 
+After getting the complement information needed, the actual Binning has been realised.
+
+The parameters used were:
+
+For the depth_Combined.txt file creation:
+
+* -i Bam file: Mapped DNA reads
+* -o output file: depth_Combined.txt
+
+For the binning:
+
+* -i Assembled contigs: final.contigs.fa
+* -a Depth information: depth_Combined.txt
+* -t number of threads (core): 2
+* -o output path : Bins
+
+Below is an example of the code used:
 ```
 # Run the binning software
 # Create the depth files 
@@ -137,19 +182,33 @@ ${Mapped_DNA}/Combined_DNA_Sorted_mapping_D3.bam
 
 metabat2 -t 2 -i ${DNA_assembly}/Combined_Assembly/final.contigs.fa \
 -a ${Output}/Bins/depth_Combined.txt -o ${Output}/Bins
-
 ```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/bfb8e57982b0f656df5111db54b4c04fd6cfdccb/scripts/04_Binning_Evaluation_script.sh))
 
 ## Binning Evaluation (CheckM)
 
+The bins produced have been evaluated using CheckM to get some valuable information (contamination, completeness and preliminary organism estimation). This evaluation allows to select the best possible bins.
+
+The parameters used were:
+
+* -i Bins path
+* -x type of file: fa
+* --reduced_tree
+* -t number of threads (core): 4
+* -o output path
+
+Below is an example of the code used:
 ```
 # Check Quality
 
 checkm lineage_wf -t 4 -x fa --reduced_tree $tmpdir/Bins/ \
 $tmpdir/Results
-
 ```
-# Functional Annotation (Prokkar) 
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/bfb8e57982b0f656df5111db54b4c04fd6cfdccb/scripts/04_Binning_Evaluation_script.sh))
+
+# Functional Annotation (Prokka) 
+
+
 
 # Analysis of Expression level in different Bins/Taxa
 
