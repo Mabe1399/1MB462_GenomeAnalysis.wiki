@@ -13,7 +13,7 @@ _Plot 2: The mean quality value across each base position in the read_
 
 Both Plot represent Quality over base or sequence and both seem to indicate good reads quality.
 
-However, The Quality status indicate mostly normal Data except the GC content per sequence (slightly abnormal) and the sequence length distribution (very unusual)(see MultiQC status check)
+However, The Quality status indicate mostly normal Data except the GC content per sequence (very unusual) and the sequence length distribution (slightly abnormal)(see MultiQC status check)
 
 ![fastqc-status-check-heatmap-2](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/d3696fb1-fc65-4d6e-8078-08a1591fcdf7)
 
@@ -22,12 +22,16 @@ To understand why such abnormal result, they were investigate further:
 ![mqc_fastqc_per_sequence_gc_content_plot_Counts](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/b3e68da3-4275-45e1-a25c-1c6a286d1f61)
 _Plot 3: Per sequence GC content counts_
 
-The GC content plot (plot 3) represent the GC base proportion per sequence, FastQC assume that a normal GC Content plot follows a normal distribution ([see literature](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/5%20Per%20Sequence%20GC%20Content.html)). 
+The GC content plot (Plot 3) represent the GC base proportion per sequence, FastQC assume that a normal GC Content plot follows a normal distribution ([see litterature](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/5%20Per%20Sequence%20GC%20Content.html)). 
 
-In this case, the plot seems to represent a bivariate normal distribution which explains the "slightly abnormal" message gotten in the Quality status. However, by taking in account the data context (two different sample taken in two different environnement), the bivariate normal distribution can be explained. Which put into perspective the importance of the GC content results in sequence.
+In this case, the plot seems to represent a bivariate normal distribution which explains the "very unusual" message gotten in the Quality status. However, by taking in account the data context (two different sample taken in two different environnement), the bivariate normal distribution can be explained. Which put into perspective the importance of the GC content results in sequence.
 
 ![mqc_fastqc_sequence_length_distribution_plot_1](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/437852b4-2326-437f-9f68-0f4c91ab688d)
 _Plot 4: Sequence length distribution_
+
+The Sequence length distribution plot (Plot 4) represent the distribution of the different sequence length, FastaQC assume that there should not be any variation in read length ([[see litterature]](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/7%20Sequence%20Length%20Distribution.html)). 
+
+In this case, even if there seems to be a peak in sequence length, the presence of different length triggered the warning message but it might be due to the sequencing platform used mostly.
 
 Knowing that the DNA has been already trimmed we can assume that there is nothing more to do but also that this result can be used as example to compare with the non-trimmed RNA.
 
@@ -39,7 +43,7 @@ _Plot 5: The number of reads with average quality scores_
 ![mqc_fastqc_per_base_sequence_quality_plot_1-2](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/af177c6f-01d6-489f-8ea5-610d2c131773)
 _Plot 6: The mean quality value across each base position in the read_
 
-The sequence quality in each sample seem fine (Plot 5) but the mean base quality for Both site D3 reads and reverse Site D1 reads fastaQ file seem not enough.
+The sequence quality in each sample seem fine (Plot 5) but the mean base quality for Both site D3 reads and reverse Site D1 reads fastaQ file seem not enough. To aim a better mean base quality, the low quality base can be removed (lower than 20).
 
 Overall, the Status check seems to be slightly more unusual than expected (see MultiQC Status Check).
 
@@ -59,7 +63,7 @@ The Illumina universal adapter has been recognised and can be easily selected to
 
 #### The Other Component
 
-They can all be improved using different parameter like SLIDINGWINDOW, LEADING and TRAILING. 
+They can all be improved using different parameter like SLIDINGWINDOW, LEADING and TRAILING by setting different parameter (LEADING and TRAILING can be set to 20 as explained above to remove every base with lower quality than 20). 
 
 ## Trimming
 
@@ -85,8 +89,91 @@ Note: FastQC warnings and fail should be taken into account as flags especially 
 
 # Metagenome Assembly
 
+After the preprocessing, a metagenomic assembly has been realised using the DNA reads and as explained in the methodology, two different procedure has been followed and an evaluation has been made for both ([see Methods](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/1_Methods#assembly-megahit)).
+
+## Comparisons of Both Procedures
+
+| Genome Statistics | Combined | Site D1 | Site D3 |
+| :---: | :---: | :---: | :---: |
+| # contigs | 190 394 | 89 614 | 88 129 |
+| # contigs (>= 0 bp) | 346 472 | 161 952 | 166 148 |
+| # contigs (>= 1000 bp) | 61 510 | 25 167 | 30 885 |
+| # contigs (>= 5000 bp) | 3 941 | 1 190 | 2 595 |
+| # contigs (>= 10000 bp) | 1 100 | 282 | 826 |
+| # contigs (>= 25000 bp) | 204 | 35 | 156 |
+| # contigs (>= 50000 bp) | 55 | 9 | 47 |
+| Largest contig | 266 140 | 131 335 | 266 140 |
+| Total length | 231 304 568 | 95 542 768 | 120 479 536 |
+| Total length (>= 0 bp) | 291 644 549 | 123 859 441 | 150 487 838 |
+| Total length (>= 1000 bp) | 143 823 242 | 51 904 151 | 81 750 948 |
+| Total length (>= 5000 bp) | 41 599 652 | 11 009 046 | 29 811 065 |
+| Total length (>= 10000 bp) | 22 518 783 | 4 897 402 | 17 866 508 |
+| Total length (>= 25000 bp) | 9 767 207 | 1 486 506 | 8 108 978 |
+| Total length (>= 50000 bp) | 4 757 023 | 650 797 | 4 319 914 |
+| N50 | 1 358 | 1 095 | 1 702 |
+| N75 | 764 | 703 | 833 |
+| L50 | 37 128 | 21 215 | 13 987 |
+| L75 | 95 711 | 49 092 | 40 344 |
+
+
+Write Calculation later 
 
 # Binning
+
+A Binning has been realised and 46 Bins have been produced. However not all of them might be actual species, to differentiate and select the best Bins an Evaluation has been made and the following results were seen:
+
+## Binning Evaluation (Percentage) 
+
+| Bins | Marker Lineage | Completeness | Contamination |
+| :---: | :---: | :---: | :---: |
+| Bins_10 | k__Bacteria | 29.31 | 0.0 |
+| Bins_11 | k__Bacteria | 50.0 | 6.90 |
+| Bins_1 | p__Proteobacteria | 61.49 | 4.37 |
+| Bins_12 | k__Bacteria | 91.20 | 0.0 |
+| Bins_13 | p__Actinobacteria | 73.35 | 2.52 |
+| Bins_15 | k__Bacteria | 67.67 | 26.92 |
+| Bins_14 | k__Archea | 48.27 | 2.91 |
+| Bins_17 | k__Bacteria | 21.05 | 0.0 |
+| Bins_2 | k__Bacteria | 35.78 | 0.0 |
+| Bins_19 | k__Bacteria | 50.34 | 8.62 |
+| Bins_18 | k__Bacteria | 83.22 | 46.35 |
+| Bins_20 | k__Bacteria | 93.97 | 62.79 |
+| Bins_23 | root | 4.17 | 0.0 |
+| Bins_16 | k__Bacteria | 97.63 | 0.0 |
+| Bins_25 | k__Bacteria | 63.16 | 0.43 |
+| Bins_21 | k__Bacteria | 67.70 | 1.83 |
+| Bins_27 | k__Bacteria | 61.72 | 0.0 |
+| Bins_22 | s__algicola | 71.82 | 34.82 |
+| Bins_24 | c__Gammaproteobacteria | 58.40 | 0.62 |
+| Bins_26 | p__Cyanobacteria | 33.90 | 0.27 |
+| Bins_28 | k__Bacteria | 76.52 | 0.10 |
+| Bins_29 | k__Bacteria | 93.16 | 5.63 |
+| Bins_30 | k__Bacteria | 32.48 | 0.85 |
+| Bins_32 | p__Euryarcheota | 48.21 | 2.44 |
+| Bins_3 | k__Archea | 47.09 | 12.62 | 
+| Bins_35 | k__Bacteria | 13.80 | 0.86 |
+| Bins_31 | k__Archea | 73.99 | 1.94 |
+| Bins_36 | p__Euryarcheota | 26.53 | 0.0 |
+| Bins_34 | o__Actinomycetales | 64.76 | 0.27 |
+| Bins_33 | k__Archea | 44.03 | 0.32 |
+| Bins_39 | p__Euryarcheota | 15.77 | 0.0 |
+| Bins_38 | o__Actinomycetales | 22.46 | 0.18 |
+| Bins_37 | k__Bacteria | 85.80 | 2.56 |
+| Bins_41 | c__Gammaproteobacteria | 35.52 | 2.30 |
+| Bins_40 | k__Bacteria | 73.21 | 2.14 |
+| Bins_4 | f__Rhodobacteraceae | 68.14 | 1.79 |
+| Bins_43 | p__Euryarchaeota | 42.67 | 0.0 |
+| Bins_42 | k__Bacteria | 12.29 | 0.0 |
+| Bins_45 | k__Bacteria | 80.54 | 16.61 |
+| Bins_44 | k__Bacteria | 88.89 | 1.28 |
+| Bins_46 | k__Bacteria | 50.74 | 2.14 | 
+| Bins_6 | k__Bacteria | 51.55 | 16.24 | 
+| Bins_9 | root | 0.0 | 0.0 |
+| Bins_7 | o__Cytophagales | 30.47 | 3.42 |
+| Bins_8 | k__Archea | 41.01 | 0.0 |
+| Bins_5 | c__Gammaproteobacteria | 98.83 | 1.20 |
+
+## Binning Evaluation (Category) 
 
 # Functional Annotation
 # Analysis of Expression level in different Bins/Taxa
