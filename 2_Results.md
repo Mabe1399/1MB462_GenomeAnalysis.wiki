@@ -173,7 +173,10 @@ A Binning has been realised and 46 Bins have been produced. However not all of t
 | Bins_8 | k__Archea | 41.01 | 0.0 |
 | Bins_5 | c__Gammaproteobacteria | 98.83 | 1.20 |
 
-## Binning Evaluation (Category) 
+[checkm_quality_assesment.txt](https://github.com/Mabe1399/1MB462_GenomeAnalysis/files/14994227/checkm_quality_assesment.txt)
+
+![bin_qa_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6b698fed-a24b-49cc-94ee-718e8a6327f4)
+
 
 # Functional Annotation
 # Analysis of Expression level in different Bins/Taxa
