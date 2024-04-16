@@ -126,54 +126,54 @@ A Binning has been realised and 46 Bins have been produced. However not all of t
 
 | Bins | Marker Lineage | Completeness | Contamination |
 | :---: | :---: | :---: | :---: |
-| Bins_10 | k__Bacteria | 29.31 | 0.0 |
-| Bins_11 | k__Bacteria | 50.0 | 6.90 |
-| Bins_1 | p__Proteobacteria | 61.49 | 4.37 |
-| Bins_12 | k__Bacteria | 91.20 | 0.0 |
-| Bins_13 | p__Actinobacteria | 73.35 | 2.52 |
-| Bins_15 | k__Bacteria | 67.67 | 26.92 |
-| Bins_14 | k__Archea | 48.27 | 2.91 |
-| Bins_17 | k__Bacteria | 21.05 | 0.0 |
-| Bins_2 | k__Bacteria | 35.78 | 0.0 |
-| Bins_19 | k__Bacteria | 50.34 | 8.62 |
-| Bins_18 | k__Bacteria | 83.22 | 46.35 |
-| Bins_20 | k__Bacteria | 93.97 | 62.79 |
-| Bins_23 | root | 4.17 | 0.0 |
-| Bins_16 | k__Bacteria | 97.63 | 0.0 |
-| Bins_25 | k__Bacteria | 63.16 | 0.43 |
-| Bins_21 | k__Bacteria | 67.70 | 1.83 |
-| Bins_27 | k__Bacteria | 61.72 | 0.0 |
-| Bins_22 | s__algicola | 71.82 | 34.82 |
-| Bins_24 | c__Gammaproteobacteria | 58.40 | 0.62 |
-| Bins_26 | p__Cyanobacteria | 33.90 | 0.27 |
-| Bins_28 | k__Bacteria | 76.52 | 0.10 |
-| Bins_29 | k__Bacteria | 93.16 | 5.63 |
-| Bins_30 | k__Bacteria | 32.48 | 0.85 |
-| Bins_32 | p__Euryarcheota | 48.21 | 2.44 |
-| Bins_3 | k__Archea | 47.09 | 12.62 | 
-| Bins_35 | k__Bacteria | 13.80 | 0.86 |
-| Bins_31 | k__Archea | 73.99 | 1.94 |
-| Bins_36 | p__Euryarcheota | 26.53 | 0.0 |
-| Bins_34 | o__Actinomycetales | 64.76 | 0.27 |
-| Bins_33 | k__Archea | 44.03 | 0.32 |
-| Bins_39 | p__Euryarcheota | 15.77 | 0.0 |
-| Bins_38 | o__Actinomycetales | 22.46 | 0.18 |
-| Bins_37 | k__Bacteria | 85.80 | 2.56 |
-| Bins_41 | c__Gammaproteobacteria | 35.52 | 2.30 |
-| Bins_40 | k__Bacteria | 73.21 | 2.14 |
-| Bins_4 | f__Rhodobacteraceae | 68.14 | 1.79 |
-| Bins_43 | p__Euryarchaeota | 42.67 | 0.0 |
-| Bins_42 | k__Bacteria | 12.29 | 0.0 |
-| Bins_45 | k__Bacteria | 80.54 | 16.61 |
-| Bins_44 | k__Bacteria | 88.89 | 1.28 |
-| Bins_46 | k__Bacteria | 50.74 | 2.14 | 
-| Bins_6 | k__Bacteria | 51.55 | 16.24 | 
-| Bins_9 | root | 0.0 | 0.0 |
-| Bins_7 | o__Cytophagales | 30.47 | 3.42 |
-| Bins_8 | k__Archea | 41.01 | 0.0 |
-| Bins_5 | c__Gammaproteobacteria | 98.83 | 1.20 |
+| Bins_5 | c__Gammaproteobacteria (UID4274) | 98.83 | 1.20 |
+| Bins_16 | k__Bacteria (UID2565) | 97.63 | 0.00 |
+| Bins_20 | k__Bacteria (UID203) | 93.97 | 62.76 |
+| Bins_29 | k__Bacteria (UID1453) | 93.16 | 5.63 |
+| Bins_12 | k__Bacteria (UID2495) | 91.21 | 0.00 |
+| Bins_44 | k__Bacteria (UID1453) | 88.89 | 1.28 |
+| Bins_37 | k__Bacteria (UID3187) | 85.80 | 2.56 |
+| Bins_18 | k__Bacteria (UID203) | 83.23 | 46.35 |
+| Bins_45 | k__Bacteria (UID203) | 80.54 | 16.61 |
+| Bins_28 | k__Bacteria (UID2495) | 76.53 | 0.10 |
+| Bins_31 | k__Archaea (UID2)| 73.99 | 1.94 |
+| Bins_13 | p__Actinobacteria (UID1454) | 73.35 | 2.52 |
+| Bins_40 | k__Bacteria (UID3187) | 73.21 | 2.14 |
+| Bins_22 | s__algicola (UID2846) | 71.82 | 34.82 |
+| Bins_4 | f_Rhodobacteraceae (UID3340) | 68.14 | 1.79 |
+| Bins_21 | k__Bacteria (UID2565) | 67.70 | 1.83 |
+| Bins_15 | k__Bacteria (UID2495) | 67.67 | 26.92 |
+| Bins_34 | o__Actinomycetales (UID1663) | 64.76 | 0.27 |
+| Bins_25 | k__Bacteria (UID1453) | 63.16 | 0.43 |
+| Bins_27 | k__Bacteria (UID203) | 61.72 | 0.00 |
+| Bins_1 | p__Proteobacteria (UID3882) | 61.49 | 4.37 |
+| Bins_24 | c__Gammaproteobacteria (UID4267) | 58.40 | 0.62 |
+| Bins_6 | k__Bacteria (UID1453) | 51.55 | 16.24 |
+| Bins_46 | k__Bacteria (UID3187) | 50.74 | 2.14 |
+| Bins_19 | k__Bacteria (UID203) | 50.34 | 8.62 | 
+| Bins_11 | k__Bacteria (UID203) | 50.00 | 6.90 |
+| Bins_14 | k__Archea (UID2) | 48.27 | 2.91 |
+| Bins_32 | p__Euryarcheota (UID3) | 48.21 | 2.44 |
+| Bins_3 | k__Archea (UID2) | 47.09 | 12.62 |
+| Bins_33 | k__Archea (UID2) | 44.03 | 0.32 |
+| Bins_43 | p__Euryarcheota (UID3) | 42.67 | 0.00 |
+| Bins_8 | k__Archea (UID2) | 41.01 | 0.00 |
+| Bins_2 | k__Bacteria (UID203) | 35.79 | 0.00 |
+| Bins_41 | c__Gammaproteobacteria (UID4201) | 35.52 | 2.30 |
+| Bins_26 | p__Cyanobacteria (UID2143) | 33.90 | 0.27 |
+| Bins_30 | k__Bacteria (UID1453) | 32.48 | 0.85 |
+| Bins_7 | o__Cytophagales (UID2936) | 30.47 | 3.42 |
+| Bins_10 | k__Bacteria (UID203) | 29.31 | 0.00 |
+| Bins_36 | p_Euryarchaeota (UID3) | 26.53 | 0.00 |
+| Bins_38 | o__actinomycetales (UID1696) | 22.46 | 0.18 |
+| Bins_17 | k__Bacteria (UID203) | 21.05 | 0.00 | 
+| Bins_39 | p_Euryarchaeta (UID3) | 15.77 | 0.00 | 
+| Bins_35 | k__Bacteria (UID203) | 13.79 | 0.86 |
+| Bins_42 | k__Bacteria (UID2565) | 12.29 | 0.00 |
+| Bins_23 | root (UID1) | 4.17 | 0.00 |
+| Bins_9 | root (UID1) | 0.00 | 0.00 |
 
-[checkm_quality_assesment.txt](https://github.com/Mabe1399/1MB462_GenomeAnalysis/files/14994227/checkm_quality_assesment.txt)
+see full Results of the Quality here : [checkm_quality_assesment.txt](https://github.com/Mabe1399/1MB462_GenomeAnalysis/files/14994227/checkm_quality_assesment.txt)
 
 ![bin_qa_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6b698fed-a24b-49cc-94ee-718e8a6327f4)
 
