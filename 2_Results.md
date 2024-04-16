@@ -173,7 +173,7 @@ A Binning has been realised and 46 Bins have been produced. However not all of t
 | Bins_23 | root (UID1) | 4.17 | 0.00 |
 | Bins_9 | root (UID1) | 0.00 | 0.00 |
 
-see full Results of the Quality here : [checkm_quality_assesment.txt](https://github.com/Mabe1399/1MB462_GenomeAnalysis/files/14994227/checkm_quality_assesment.txt)
+see full Results of the Quality here : [CheckM Quality assessment](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/4572b4ddbeb47ee2f383792c462ee59f4a888e66/04_Binning/Bins_Evaluation/checkm_quality_assesment.txt)
 
 ![bin_qa_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6b698fed-a24b-49cc-94ee-718e8a6327f4)
 
