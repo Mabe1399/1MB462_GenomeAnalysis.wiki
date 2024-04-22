@@ -33,7 +33,7 @@ __3. What parameters are of interest when looking into read quality?__
 
 __4. How is the quality of your data?__
 
-for full detail (see Results)
+for full detail [(see Results)](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#reads-quality-control-before-trimming)
 
 __5. How important is read preprocessing for downstream analyses and why?__
 
@@ -48,13 +48,13 @@ The "fails" could be made by different reasons like sample type (our case metage
 
 __7. How many reads have been discarded after trimming?__
 
-|  | Site D1 RNA | Site D2 RNA |
+|  | Site D1 RNA | Site D3 RNA |
 | :---: | :---: | :---: | 
 | Input Read pair | 1 304 686 | 1 213 040 |
-| Both Surviving | | |
-| Forward Only Surviving | | |
-| Reverse Only Surviving | | |
-| Dropped | | |
+| Both Surviving |803 816 | 675 888 |
+| Forward Only Surviving | 211 972 | 174 258 |
+| Reverse Only Surviving | 13 453 | 9 529 |
+| Dropped | 275 445 | 353 365 |
 
 __8. How can this affect your future analyses and results?__
 
@@ -62,29 +62,68 @@ The trimming of the RNA is reducing the number of reads, which lead to reduce th
 
 __9. How is the quality of your data after trimming?__
 
-
+for full detail ([see Results])(https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#trimming)
 
 __10. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?__
 
+SLIDINGWINDOW 4:15
 
+A sliding window of 4 bp with a threshold of 15 was made to avoid too big fluctuation on the base per sequence quality and control the inside of the reads.
+
+TRAILING 20
+
+Cut the bases at the end of the reads below a quality threshold of 20.
+
+20 is the minimum "medium" quality score represented in FastQC
+
+LEADING 20
+
+Cut the bases at the beginning of the reads below a quality threshold of 20.
+
+20 is the minimum "medium" quality score represented in FastQC
 
 ## Genome and Metagenome Assembly
 
 __11. What does it mean to assemble genomic reads and what should the output
 be?__
 
+To summarise, Assembling genomic reads consist to reconstruct the original genomes sequenced due to the fact that DNA sequencing technology are not able to read the whole genome in one go but multiple small fragments of it. After assembly, the sequence created are called contigs and can represent multiple object (chromosomes, whole genome, species, etc.)
+
 __12. What information can you get from the plots and reports given by the
 assembler (if you get any)?__
 
+Megahit doesn't give any specific reports or plots but some information can be found in the log file.
+
+```
+--- [STAT] 346472 contigs, total 291644549 bp, min 200 bp, max 266140 bp, avg 841 bp, N50 980 bp
+```
+
 __13. What intermediate steps generate informative output about the assembly?__
+
+
 
 __14. How many contigs do you expect? How many do you obtain?__
 
+The paper on which the project is based produced 28,080 contigs over 3 Kbp. Because the project only uses a subset of the data on the paper we expect obviously less contigs in general. 
+
+We got 346'472 contigs and to compare with the paper 303 contigs in the paper were above 50 Kbp for 55 in the project (around 1/6).
+
 __15. What are “contigs”, “unitigs” and “scaffolds”?__
+
+Contigs: A sequence contig is a continuous sequence resulting from the reassembly of the small DNA fragments (reads) representing a consensus region of DNA.
+
+Unitigs: A sequence Unitigs represent the sequence without any branches (in the de brui
+jn graph for example). In other words, an assembled sequence made of overlapping fragments without any competing choices in the overlaps.
+
+Scaffolds: A set of ordered, oriented contigs, assembled relative to each other by mate pairs in adjacent contigs.
 
 __16. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?__
+
+k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it also a problem because if they are too small, the Brujin graph will have too many complicated paths.
+
+On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs.
 
 __17. Some assemblers can include a read-correction step before doing the
 assembly. What is this step doing?__
