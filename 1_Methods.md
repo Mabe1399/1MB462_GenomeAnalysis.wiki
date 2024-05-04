@@ -208,13 +208,72 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 # Functional Annotation (Prokka) 
 
+After realising the bins, they can be annotated.
 
+The annotating software used in the project is Prokka, Here we don't have to run any particular parameter apart from the mandatory ones.
+
+Below is an example of the code used:
+```
+# Run Prokka for Annotation
+
+prokka --outdir $Output/Bins_5 --prefix Bins_5 $Bins/Bins_5.fa
+
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/a950d19eaa23e32518de37cca7efbbe31e4de13a/scripts/05_Functional_Annotation_script.sh))
 
 # Analysis of Expression level in different Bins/Taxa
 
+The next step is made to be able to differentiate the expression level of the gene in each bin between the oxic and hypoxic environment.
+
+To do so, the RNA reads are mapped against the Annotated Bin and counted.
+
 ## RNA Mapping (BWA) 
 
+The previously trimmed RNA reads have been mapped using BWA against the Bin.
+The SAM files are finally converted to BAM files using Samtools.
+
+The parameters used were:
+
+* -i Bins: Bin*.fa
+* -i RNA reads: Raw Data
+* -t number of threads (core): 2
+* -o output path: sam file then converted to bam
+
+Below is an example of the code used:
+```
+# Run the RNA alignement
+
+bwa index $x 
+
+bwa mem -t 2 $x -p \
+${Trimmed_RNA}/Site_D1_RNA_1.paired.trimmed.fastq.gz \
+${Trimmed_RNA}/Site_D1_RNA_2.paired.trimmed.fastq.gz > ${x}_D1.sam
+
+# Run Samtools to create BAM file
+
+samtools sort ${x}_D1.sam \
+-o ${x}_D1.bam 
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/a950d19eaa23e32518de37cca7efbbe31e4de13a/scripts/06_RNA_Mapping_script.sh))
+
 ## Read Counting (HTSeq)
+
+The Mapped RNA is then used to Count the number of reads mapped on the feature (In this case genes) represented in the bins.
+
+Parameters:
+
+* -f bam
+* -r pos
+* -t CDS
+* -i ID
+
+Below is an example of the code used:
+```
+# Run the Read counting Htseq
+
+htseq-count -f bam -r pos -t CDS -i ID --stranded=no $Mapped_RNA/${x}.fa_D1.bam <( sed '/##FASTA/,$d' $Bins_Annotation/${x}/${x}.gff) > $Output/Read_Count/${x}_D1_count.txt
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/a950d19eaa23e32518de37cca7efbbe31e4de13a/scripts/06_Analysis_of_Expression_script.sh))
 
 # Phylogenetic Placement (Phylophlan)
 
