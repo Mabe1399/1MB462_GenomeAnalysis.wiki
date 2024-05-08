@@ -277,9 +277,106 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 # Phylogenetic Placement (Phylophlan)
 
+The last step of the basic analysis in the project is the phylogonetic placement which is realised using Phylophlan.
+
+It will give assign a SGB (closest species-level genome bins) found in a specific database to each bin.
+
+Parameters:
+
+* -I Bins: Bins used 
+* -d Database: in this case SGB.Jan21
+
+Below is an example of the code used:
+```
+# Run phylophlan_assign_sgbs 
+
+phylophlan_assign_sgbs \
+-i $Output/Bins \
+--nproc 2 \
+-n 1 \
+-d $Database/SGB.Jan21 \
+--database_folder $Database
+
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/07_Phylogeny_script.sh))
+
 # Extra Analysis 
+
+Added to the project a couple of extra Analysis could be realised. They have been made using some additional software like OrthoVenn and EggNOGmapper which the methodology is gonna be described.
 
 ## Abundance of different organisms/bins
 
-## Analysis of expression data of chosen gene groups 
+The relative Abundance Analysis was one of the most straight forward Extra Analysis using The DNA reads and the Bins.
+
+By mapping the reads against the bins using BWA, a relative abundance can be assessed using the coverage statistics created with samtools.
+
+Parameters:
+* -i Bins: Bin*.fa
+* -i DNA reads: Raw Data
+* -t number of threads (core): 2
+* -o output path: sam file then converted to bam and finally coverage statistics
+
+Below is an example of the code used for the D1 environment:
+```
+# Run the DNA alignement
+
+bwa mem -t 2 $tmpdir/Data/Bins_${x}.fa -P \
+${DNA}/Site_D1_DNA_1.paired.trimmed.fastq.gz \
+${DNA}/Site_D1_DNA_2.paired.trimmed.fastq.gz > $tmpdir/Bins_${x}_D1.sam
+
+# Make the coverage statistics using samtools
+
+samtools coverage $tmpdir/Bins_${x}_D1.bam > $tmpdir/Bins_${x}_D1_stats.txt
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/08_ExtraAnalysis_DNA_Mapping_Abundance_script.sh))
+
+## EggNOGmApper Extra Annotation
+
+One very important step done to be able to go further is to run EggNOGmapper, a fast functional annotation of novel sequences software based on using precomputed orthologous group (OG) and phylogeny to infer functional annotation.
+
+Parameters:
+* -i Bins: Bin*.fa
+* -m search option: Diamond
+* -cpu number of threads (core): 2
+* --data_dir: database directory
+* --report_orthologs: gives a file with the list of orthologs found for each query
+* --itype Type of Data: genome
+* --genepred prodigal : type of annotator predictor
+* --excel: output an extra annotation file in excel file
+* --output_dir: output path
+
+Below is an example of the code used:
+```
+# Run eggNOG for Annotation
+
+emapper.py --cpu 2 -m diamond --data_dir $EGGNOG_DATA_ROOT/ --report_orthologs \
+-i $tmpdir/Data/Bins_${x}.fa --itype genome --genepred prodigal --decorate_gff <(sed '/##FASTA/,$d' $Prokka/Bins_${x}/Bins_${x}.gff) \
+-o Bins_${x} --output_dir $tmpdir/Results \
+--excel
+```
+The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/08_ExtraAnalysis_eggNOG_script.sh))
+
+This gave us most of the information needed for the following extra analysis due to numerous databases information (COG,Kegg,OG,etc...) added to the annotation file. ([see example](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/11398a4f917337bdc5fc7d0935c8af9da1437979/08_Extra_Analysis/Extra_Annotation/Bins_12.emapper.annotations))
+
+## Metabolic pathway reconstructions for chosen bins
+
+The reconstruction of chosen pathway was realised in Bin 12 by using the ko identifiers (from Kegg Database) given in the eggNOG annotation file for the query getting actual gene names.
+
+The text file (see here) produced has been inputed in the [KEGG mapper web tool](https://www.genome.jp/kegg/mapper/) to reconstruct the metabolic pathway present.
+
+## Analysis of expression data of chosen gene groups
+
+```
+```
+## Ortholog gene clustering of Bins
+
+To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by Category in R.
+
+## Comparative genomics of bins 
+
+A comparative genomics analysis has been realised using [OrthoVenn](https://orthovenn3.bioinfotoolkits.net) which gave an insight in the shared orthologs between bins.
+
+OrthoVenn can use two different  orthologous gene clusters identification algorithms, OrthoMCL and OrthoFinder. 
+
+In this Project OrthoFinder has been preferred due to is phylogeny based algorithm which in our case might be more interesting.
 
