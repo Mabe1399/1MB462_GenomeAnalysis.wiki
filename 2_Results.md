@@ -173,12 +173,51 @@ A Binning has been realised and 46 Bins have been produced. However not all of t
 | Bins_23 | root (UID1) | 4.17 | 0.00 |
 | Bins_9 | root (UID1) | 0.00 | 0.00 |
 
-see full Results of the Quality here : [CheckM Quality assessment](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/4572b4ddbeb47ee2f383792c462ee59f4a888e66/04_Binning/Bins_Evaluation/checkm_quality_assesment.txt)
+_Table 2: Bin evaluation summary realised by CheckM_
+
+See full Results of the Quality here : [CheckM Quality assessment](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/4572b4ddbeb47ee2f383792c462ee59f4a888e66/04_Binning/Bins_Evaluation/checkm_quality_assesment.txt)
 
 ![bin_qa_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6b698fed-a24b-49cc-94ee-718e8a6327f4)
+_Plot 10: Visual representation of the Bin Quality, completeness (green), Contamination (yellow to red depending on the number of copy of the contaminant)_
 
+After realising the Bin Evalution and assessed the different result (Table 2 and Plot 10), A certain threshold has been applied to keep the best quality bins.
+
+The threshold used was based on the lectures on Binning realised in the course.
+
+The threshold is:
+* Completeness: >= 90%
+* Contamination: <= 5%
+
+Only four bins were then kept:
+
+| Bin | Marker | Completeness | Contamination |
+| :---: | :---: | :---: | :---: | 
+| Bins_5 | c__Gammaproteobacteria (UID4274) | 98.83 | 1.20 |
+| Bins_16 | k__Bacteria (UID2565) | 97.63 | 0.00 |
+| Bins_29 | k__Bacteria (UID1453) | 93.16 | 5.63 |
+| Bins_12 | k__Bacteria (UID2495) | 91.21 | 0.00 |
+
+_Table 3: Table of the remaining Bin after selection_
 
 # Functional Annotation
+
+The Functional Annotation has been realised in the Bins selected using Prokkar.
+
+Prokkar gave us a gff file with the Annotated Bin.
+
+Below is a table summarising the annotation:
+
+| Bin | Contigs | Bases | CDS | tmRNA | tRNA | rRNA | Repeat region | hypothetical proteins |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Bins_5 | 41 | 2'533'022 | 2469 | 1 | 40 | 2 | | |
+| Bins_12 | 46 | 1'734'091 | 1580 | 1 | 43 | 1 | | |
+| Bins_16 | 210 | 3'679'418 | 2871 | 1 | 55 | 1 | | |
+| Bins_29 | 269 | 2'510'109 | 2504 | 0 | 44 | 1 | | |
+
+_Table 4: Summary of the Annotation of Prokkar for each Bin._
+
+These annotated bins can be used later on.
+
 # Analysis of Expression level in different Bins/Taxa
 # Phylogenetic Placement 
 # Extra Analysis
