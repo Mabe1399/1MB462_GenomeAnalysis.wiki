@@ -219,5 +219,17 @@ _Table 4: Summary of the Annotation of Prokkar for each Bin._
 These annotated bins can be used later on.
 
 # Analysis of Expression level in different Bins/Taxa
+
 # Phylogenetic Placement 
+
 # Extra Analysis
+
+## Abundance of different Bins
+
+## Metabolic Reconstruction of Bin
+
+## Analysis of Bins of chosen Gene groups
+
+## Ortholog gene clustering of Bins
+
+## Comparative genomics of bins
