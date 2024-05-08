@@ -370,7 +370,9 @@ The text file (see here) produced has been inputed in the [KEGG mapper web tool]
 ```
 ## Ortholog gene clustering of Bins
 
-To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by Category in R.
+To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by "Category" which are actually cluster of genes using R.
+
+This method might be the most easy way due to the use of an already clustered Database ([COG database](https://www.ncbi.nlm.nih.gov/research/cog/#) is literally named Clusters of Orthologous Genes).
 
 ## Comparative genomics of bins 
 
