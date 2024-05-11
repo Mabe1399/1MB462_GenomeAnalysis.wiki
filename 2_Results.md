@@ -245,15 +245,12 @@ The Extra Analysis done are:
 
 * Abundance of different Bins
 * Metabolic Reconstruction of Bins
-* Analysis of Bins of chosen Gene groups
 * Ortholog gene clusterings of Bins
 * Comparative genomics of bins
 
 ## Abundance of different Bins
 
 ## Metabolic Reconstruction of Bin
-
-## Analysis of Bins of chosen Gene groups
 
 ## Ortholog gene clustering of Bins
 
