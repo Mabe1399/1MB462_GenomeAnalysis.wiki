@@ -101,7 +101,7 @@ Megahit doesn't give any specific reports or plots but some information can be f
 
 __13. What intermediate steps generate informative output about the assembly?__
 
-
+Megahit doesn't generate any informative outputs during intermediary steps.
 
 __14. How many contigs do you expect? How many do you obtain?__
 
@@ -125,54 +125,107 @@ k-mers are all the sub-chains of k length contained in a character chain. The be
 
 On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs.
 
-__17. Some assemblers can include a read-correction step before doing the
-assembly. What is this step doing?__
+__17. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?__
 
-__18. Do you expect the same result between different assemblers, for the same
-data?__
+It allows to correct any missing or incorrect read found in the sample before doing the assembly mostly by checking if the read is present twice (read and reverse complement) and if not (appears only once) the read or complement is corrected using the closest correct read as error correction.
+
+__18. Do you expect the same result between different assemblers, for the same data?__
+
+The result is not expected to be the same due to Assemblers algorithms which can be different and lead to different results.
 
 __19. What does it mean that coverage of a genome is 98% at depth of 40X?__
+
+A coverage of 98% means that 98% of the genome is mapped by at least one read and a depth of 40X is the number of reads matching per base in average. 
 
 __20. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?__
 
+We are not expecting to any other letters in the assembly due to them being the nucleotides bases and they are mostly removed beforehand but if any appears it would mean an error in our assembly.
+
 ## Assembly evaluation
 
-21. What are the measures that we can use to summarize the quality of an
-assembly? Name and explain at least three.
-22. How does your assembly compare with the reference assembly? What could
-have caused the differences?
-23. Why do you think your assembly is better/worse than the public one?
+__21. What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.__
+
+N50: This is the sequence length in bp of the smallest contig which the sum of contig equal or bigger than him makes 50% of the total length. (same can be done with 75%: N75 or 90%: N90)
+
+L50:  This is the  count of smallest number of contigs whose length sum makes up half of genome size. (same can be done with 75%: L75 or 90%: L90)
+
+NG50: It is similar to N50 But based on reference genome size and not the Assembly size.
+
+__22. How does your assembly compare with the reference assembly? What could have caused the differences?__
+
+The number of contigs is quite different, the number of contigs larger than 5kbp in our assembly is 6 times smaller than the one in the original paper. The causes are that there are a fewer number of reads, therefore less coverage compared to the initial study. (we work with a subsample of the original data)
+
+__23. Why do you think your assembly is better/worse than the public one?__
+
+That doesn't mean the assembly is better or worse because we didn't find anything we didn't expect, especially knowing as explained above that the project is run with a subset of the original data . 
 
 ## Binning
 
-24. Metabat uses information about the contig coverage and tetranucleotide
-frequency to classify contigs into bins. What are they?
-25. Check how many contigs you have in your metagenome assembly. And look
-at how many contigs are in your bins.
-a. Do the numbers add up?
-b. Is this expected? What does it mean?
+__24. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they?__
+
+The contig coverage represents the number of overlapping reads for each base in one contig. This is important because the higher the coverage, the higher is the quality of the contig.
+
+The Tetranucleotide frequency shows how often a certain order of four bases appears in a genome (e.g. AATG, GCGC). The deviance from the expected frequency of those small DNA fragments is often similar in closely related species and offers therefore a way to compare genomes without aligning them
+
+__25. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.__
+
+__a. Do the numbers add up?__
+
+They don't add up at all: there is 10'149 Contigs in our Bins in total compare to 346'472 contigs formed after Assembly.
+
+__b. Is this expected? What does it mean?__
+
+it was expected to have less contigs due to multiple reason on of them is the procedures of dataset construction in Metabat where the minimum contig size is 2 500 bp with 31 overlapped bases. That bring the number of contigs after assembly to only 13'320 larger than 2,5 kbp which is closer to the number we get after Binning. the rest might be due to not enough overlapped sequence.
 
 ## Binning evaluation
 
-26. How does CheckM estimate the completeness of your genomes? And the
-contamination values? Do you think this reflects the actual completeness and
-contamination of your genomes?
-27. What is the difference between the estimates of “contamination” and
-“heterogeneity”?
-28. Is it useful to have a rough ID of your assembled genome? Why?
+__26. How does CheckM estimate the completeness of your genomes? And the
+contamination values? Do you think this reflects the actual completeness and contamination of your genomes?__
+
+CheckM estimates the completeness and the contamination of our genomes by finding and using marker genes that are specific to a genome's inferred lineage within a reference genome tree.
+
+That doesn't reflect completely the completeness and contamination because CheckM use reference genomes wich in our project is not very accurate because we work with microbial data not well documented.
+
+__27. What is the difference between the estimates of “contamination” and “heterogeneity”?__
+
+Contamination is estimated with the number of multi copy of a marker gene in a certain marker set.
+
+Contamination resulting from multiple strains being binned into a single putative genome is identified by examining the Amino acid identity between multicopy marker genes. Finally the heterogeneity index is estimated as the fraction of multi copy gene pairs above a certain threshold. 
+
+__28. Is it useful to have a rough ID of your assembled genome? Why?__
+
+Having a rough ID of the assembled genomes allow us to have a certain idea if the Bins produced are good or not (if any ID were outside of Bacteria or Archea something would be wrong) and the information can be used for further analysis (Cross validation e.g.).
 
 ## Annotation
 
-29. What is the difference between structural and functional annotation?
-30. What types of features are detected by the software? Would you trust the
-prediction of some features over others and why?
-31. How many features of each kind are detected in your contigs? Do you detect
-the same number of features as the authors? How do they differ?
-32. Why is it more difficult to do the functional annotation in eukaryotic genomes?
-33. How many genes are annotated as ‘hypothetical protein’? Why is that so?
-How would you tackle that problem?
-34. How can you evaluate the quality of the obtained functional annotation?
+__29. What is the difference between structural and functional annotation?__
+
+Structural annotation aim to locate the different element in the genome (exons, introns, promoters,...). While functional annotation aim to identify the function of the genomic element by relating them to biological process.
+
+__30. What types of features are detected by the software? Would you trust the prediction of some features over others and why?__
+
+The feature detected are CDS,tRNA, tmRNA, rRNA. The most reliable ones might be the RNAs since those are encoded by highly conserved regions, and would be less susceptible to change.
+
+__31. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?__
+
+see [Functional annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation)
+
+__32. Why is it more difficult to do the functional annotation in eukaryotic genomes?__
+
+Eukaryotic genomes, as opposed to prokaryotic, contain introns and exons, and a lot of repetitive sequences. These characteristics mean that for the eukaryotes we need to work to find the ORF, and since they go through alternative splicing you cannot predict the number of proteins based on the number of exons. Also, eukaryotes have variability in their upstream genomes. All of these make the annotation process a little more complicated.
+
+__33. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?__
+
+for the number see [Functional Annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation)
+
+Has seen in the result the number of hypothetical protein is high probably due to the fact that we are working with mostly unknown genomes with means the protein might as well be quite unknown and Prokka uses dataset of sequences to analyse them. 
+
+One way to tackle the problem would be to change some settings as the e-value or to use another database. Finally to most accurate way would be to do it manually for the hypothetical protein we are the most interested in (maybe the most expressed for example). 
+
+__34. How can you evaluate the quality of the obtained functional annotation?__
+
+
 
 ## Phylogenetic placement
 
