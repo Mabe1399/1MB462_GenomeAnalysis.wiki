@@ -201,28 +201,53 @@ _Table 3: Table of the remaining Bin after selection_
 
 # Functional Annotation
 
-The Functional Annotation has been realised in the Bins selected using Prokkar.
-
-Prokkar gave us a gff file with the Annotated Bin.
+After Bin filtering a functional annotation has been done with prokkar. This Annotation can lead us to a better understanding in the genes present in the different Bins and can be used in further analysis.
 
 Below is a table summarising the annotation:
 
-| Bin | Contigs | Bases | CDS | tmRNA | tRNA | rRNA | Repeat region | hypothetical proteins |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Bins_5 | 41 | 2'533'022 | 2469 | 1 | 40 | 2 | | |
-| Bins_12 | 46 | 1'734'091 | 1580 | 1 | 43 | 1 | | |
-| Bins_16 | 210 | 3'679'418 | 2871 | 1 | 55 | 1 | | |
-| Bins_29 | 269 | 2'510'109 | 2504 | 0 | 44 | 1 | | |
+| Bin | Contigs | Bases | CDS | tmRNA | tRNA | rRNA | hypothetical proteins |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Bins_5 | 41 | 2'533'022 | 2469 | 1 | 40 | 2 | 942 |
+| Bins_12 | 46 | 1'734'091 | 1580 | 1 | 43 | 1 | 748 |
+| Bins_16 | 210 | 3'679'418 | 2871 | 1 | 55 | 1 | 1599 |
+| Bins_29 | 269 | 2'510'109 | 2504 | 0 | 44 | 1 | 1198 |
 
 _Table 4: Summary of the Annotation of Prokkar for each Bin._
 
-These annotated bins can be used later on.
 
 # Analysis of Expression level in different Bins/Taxa
 
-# Phylogenetic Placement 
+
+
+# Phylogenetic Placement
+
+The Phylogenetic placement allow us to identify the closest species related to the bins (SGB) found in a specific database using Phylophlan.
+
+Unfortunately, our Bins don't match to any taxa in our database.
+
+Here is the result:
+
+```
+#input_bin	[u|k]_[S|G|F]GBid:taxa_level:taxonomy:avg_dist
+Bins_12 is close to an SGB not present in the SGB.Jan21 database
+Bins_16 is close to an SGB not present in the SGB.Jan21 database
+Bins_5 is not close to any SGB present in the SGB.Jan21 database
+Bins_29 is not close to any SGB present in the SGB.Jan21 database
+```
+
+We can observe that our Bins don't match any SGB in the SGB.Jan21 database but at least two Bins (Bins_12 and Bins_16) can be found in another SGB database if further search is done.
 
 # Extra Analysis
+
+Some extra analysis have been realised based on the analysis made in the  Paper Which gave us some extra information on our sample.
+
+The Extra Analysis done are:
+
+* Abundance of different Bins
+* Metabolic Reconstruction of Bins
+* Analysis of Bins of chosen Gene groups
+* Ortholog gene clusterings of Bins
+* Comparative genomics of bins
 
 ## Abundance of different Bins
 
