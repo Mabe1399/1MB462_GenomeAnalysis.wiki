@@ -366,9 +366,6 @@ The text file ([see here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob
 
 See the code to produce the Ko_identifier file: [R script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/scripts/Metabolic%20reconstruction.R)
 
-## Analysis of expression data of chosen gene groups
-
-
 ## Ortholog gene clustering of Bins
 
 To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by "Category" which are actually cluster of genes using R.
