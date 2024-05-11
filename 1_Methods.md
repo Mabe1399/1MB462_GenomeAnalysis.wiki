@@ -362,17 +362,20 @@ This gave us most of the information needed for the following extra analysis due
 
 The reconstruction of chosen pathway was realised in Bin 12 by using the ko identifiers (from Kegg Database) given in the eggNOG annotation file for the query getting actual gene names.
 
-The text file (see here) produced has been inputed in the [KEGG mapper web tool](https://www.genome.jp/kegg/mapper/) to reconstruct the metabolic pathway present.
+The text file ([see here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/08_Extra_Analysis/Metabolic_Reconstruction/Ko_identifiers_Bin_12.txt)) produced has been inputed in the [KEGG mapper web tool](https://www.genome.jp/kegg/mapper/) to reconstruct the metabolic pathway present.
+
+See the code to produce the Ko_identifier file: [R script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/scripts/Metabolic%20reconstruction.R)
 
 ## Analysis of expression data of chosen gene groups
 
-```
-```
+
 ## Ortholog gene clustering of Bins
 
 To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by "Category" which are actually cluster of genes using R.
 
 This method might be the most easy way due to the use of an already clustered Database ([COG database](https://www.ncbi.nlm.nih.gov/research/cog/#) is literally named Clusters of Orthologous Genes).
+
+The R script used can be seen [here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/scripts/Orthologue%20cluster.R):
 
 ## Comparative genomics of bins 
 
@@ -381,4 +384,8 @@ A comparative genomics analysis has been realised using [OrthoVenn](https://orth
 OrthoVenn can use two different  orthologous gene clusters identification algorithms, OrthoMCL and OrthoFinder. 
 
 In this Project OrthoFinder has been preferred due to is phylogeny based algorithm which in our case might be more interesting.
+
+The input file is the Protein fasta file of each Bins produced by Prokkar.
+
+The Final Result can be seen [here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#comparative-genomics-of-bins)
 
