@@ -115,8 +115,13 @@ After the preprocessing, a metagenomic assembly has been realised using the DNA 
 | L50 | 37 128 | 21 215 | 13 987 |
 | L75 | 95 711 | 49 092 | 40 344 |
 
+The Best way to compare is to combine the separated assembly together and finally align to the Combined assembly.
 
-Write Calculation later 
+the Total length for separated Assembly: $length_{D1} + length_{D3} = 95'542'768 + 120'479'536 = 216'022'304 bp$
+
+The total number of contig for separated Assembly: $nbr.Contig_{D1} + nbr.Contig_{D3} = 89'614 + 88'129 = 177'743$
+
+
 
 # Binning
 
