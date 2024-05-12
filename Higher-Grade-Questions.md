@@ -225,28 +225,46 @@ One way to tackle the problem would be to change some settings as the e-value or
 
 __34. How can you evaluate the quality of the obtained functional annotation?__
 
+We could check the e-value of the proteins found, Which in our case isn't really reliable because we work mostly with unreferenced genome. Proteins and hypothetical proteins might have low e-value only for that reason.
 
+Another way might to use a different annotation software to compare with.
 
 ## Phylogenetic placement
 
-38. How precise are the taxonomic IDs you got?
-a. How could you improve them?
-b. What are the implications of erroneous IDs to the analyses?
+__38. How precise are the taxonomic IDs you got?__
+
+
+__a. How could you improve them?__
+
+__b. What are the implications of erroneous IDs to the analyses?__
+
 ## Mapping
 
-39. What are SAM files and what information can we find in them? How are BAM
+__39. What are SAM files and what information can we find in them? How are BAM
 files different from SAM files and why do we always want to have BAM
-instead of SAM files?
-40. What percentage of your reads map back to your contigs? Why do you think
-that is?
-41. What can cause mRNA reads not to map properly to genes in the
+instead of SAM files?__
+
+SAM files (sequence alignment map) are a text based format made to store information about sequence aligned to a reference sequence. The files are made of a header and an alignment section made of 11 mandatory fields and possible optional ones. This gives information such as mapping position, aligner specific information or else.
+
+Bam files are a binary compressed version of the sam files and are usually used due to their compressed nature (less storage space).
+
+__40. What percentage of your reads map back to your contigs? Why do you think
+that is?__
+
+
+
+__41. What can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?
-42. Why can there be reads that don’t align to genes? How does that relate to the
-type of sequencing data you are mapping?
-43. What do you interpret from your read coverage differences across the
-genome?
-44. Do you see big differences between replicates?
+projects?__
+
+
+
+__42. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?__
+
+__43. What do you interpret from your read coverage differences across the
+genome?__
+
+__44. Do you see big differences between replicates?__
 
 ## Post-mapping analyses (Optional for all papers, questions 45-48)
 
