@@ -209,7 +209,7 @@ The feature detected are CDS,tRNA, tmRNA, rRNA. The most reliable ones might be 
 
 __31. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?__
 
-see [Functional annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation)
+see [Functional annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation). The Question is not really relevant to the project du of no clear result for features in the paper.
 
 __32. Why is it more difficult to do the functional annotation in eukaryotic genomes?__
 
@@ -251,20 +251,33 @@ Bam files are a binary compressed version of the sam files and are usually used 
 __40. What percentage of your reads map back to your contigs? Why do you think
 that is?__
 
-
+| Bin | D1 (Oxic) | % Mapped | D3 (Hypoxic) | % Mapped |
+| :---: | :---: | :---: | :---: | :---: |
+| Bin 5 | 19463 | 1.21 | 5958 | 0.44 |
+| Bin 12 | 13843 | 0.86 | 6332 | 0.47 |
+| Bin 16 | 1845 | 0.11 | 941 | 0.07 |
+| Bin 29 | 9846 | 0.61 | 1883 | 0.14 |
 
 __41. What can cause mRNA reads not to map properly to genes in the
-chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?__
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?__
 
+mRNA is composed of Coding regions (CDS), Untranslated regions (5'UTR and 3'UTR) and Poly A tail. Only the coding region is part of the DNA. If for any reason the poly A tail is not properly removed the mRNA cannot mapped back to the DNA.
 
+Another issue is the presence of repeated sequences. Some read would map to more than one region Which can cause an overestimate of mapping for further analysis (like read counting) but it won't influence the mapping.
+
+Eukaryote specifically also have one more problematic is the Introns/Exons: Since the Introns are not found in mRNA the reads with contain two exons might not map correctly due to the presence of an Introns between them in the genome.
 
 __42. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?__
 
-__43. What do you interpret from your read coverage differences across the
-genome?__
+There is possible errors in the read quality due to primers, poly A, etc . same problematic as question 41. 
+
+__43. What do you interpret from your read coverage differences across the genome?__
+
+The read coverage difference across the genome can come from the gene expressed (some are more than others) and if we look between several genomes it might be a difference in abundance in each species.
 
 __44. Do you see big differences between replicates?__
+
+Not relevant for our project.
 
 ## Post-mapping analyses (Optional for all papers, questions 45-48)
 
@@ -280,9 +293,10 @@ the fastq quality?
 
 ## Read counting
 
-49. In the metagenomics project, the data doesn’t offer enough statistical power
-for a differential expression analysis. Why not? What can you still tell from the
-data only from the read counts?
-50. What is the distribution of the counts per gene (plot a histogram of read
-counts per gene)? Are most genes expressed? How many counts would
-indicate that a gene is expressed?
+__49. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?__
+
+As mentioned in the paper, it is not possible to do a differential expression analysis due to statistical power mostly because of lack of sequencing depth. the recommended read depth is around 20-30 millions reads per sample but in this project our number of reads is around 2 million reads only.
+
+__50. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?__
+
+
