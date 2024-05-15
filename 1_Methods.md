@@ -340,6 +340,8 @@ samtools coverage $tmpdir/Bins_${x}_D1.bam > $tmpdir/Bins_${x}_D1_stats.txt
 ```
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/08_ExtraAnalysis_DNA_Mapping_Abundance_script.sh))
 
+After running the alignment, the relative abundance can be assessed using the nbr. of DNA reads mapped per environment and then normalised with the total costings length per Bin using R ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/e40191697ad8dfc5e02b98ed3728a54e7f913714/scripts/Abundance.R)).
+
 ## EggNOGmApper Extra Annotation
 
 One very important step done to be able to go further is to run EggNOGmapper, a fast functional annotation of novel sequences software based on using precomputed orthologous group (OG) and phylogeny to infer functional annotation.
@@ -378,9 +380,9 @@ See the code to produce the Ko_identifier file: [R script](https://github.com/Ma
 
 ## Ortholog gene clustering of Bins
 
-To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by "Category" which are actually cluster of genes using R.
+To analyze the clusters produced by EggNOG, The COG number was used to categorised the orthologs by "Category" which are actually cluster of orthologs using R.
 
-This method might be the most easy way due to the use of an already clustered Database ([COG database](https://www.ncbi.nlm.nih.gov/research/cog/#) is literally named Clusters of Orthologous Genes).
+This method might be the most easy way due to the use of an already clustered orthologs Database ([COG database](https://www.ncbi.nlm.nih.gov/research/cog/#) is literally named Clusters of Orthologous Genes).
 
 The R script used can be seen [here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/scripts/Orthologue%20cluster.R):
 
