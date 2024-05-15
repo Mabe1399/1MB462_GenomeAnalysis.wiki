@@ -222,7 +222,9 @@ _Table 4: Summary of the Annotation of Prokkar for each Bin._
 
 # Analysis of Expression level in different Bins/Taxa
 
+![Heatmap_expression](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/bd4668de-1479-443c-8fb7-864b3ce8486b)
 
+[Interactive version](http://127.0.0.1:7118) 
 
 # Phylogenetic Placement
 
@@ -242,6 +244,17 @@ Bins_29 is not close to any SGB present in the SGB.Jan21 database
 
 We can observe that our Bins don't match any SGB in the SGB.Jan21 database but at least two Bins (Bins_12 and Bins_16) can be found in another SGB database if further search is done.
 
+## Extra research for taxonomic ID
+
+The result obtained for our Blast search (genus level) are: 
+
+| Bin | whole 16S rRNA | identity % | V3 + V4 | identity % |
+| :---: | :---: | :---: | :---: | :---: |
+| Bin 5 |  | | Spongiibacter | 91.29 |
+| Bin 29 | | | Illumobacter | 93.67 |
+
+
+
 # Extra Analysis
 
 Some extra analysis have been realised based on the analysis made in the  Paper Which gave us some extra information on our sample.
@@ -255,8 +268,22 @@ The Extra Analysis done are:
 
 ## Abundance of different Bins
 
+![Abundance_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/160e11d0-f12c-42b5-9c36-3671f1884188)
+
+
 ## Metabolic Reconstruction of Bin
+
+![map01100_20240515_102208](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/e5a1ba7a-6d65-40df-b3be-7381da95abb7)
+
+![map00680_20240515_162343](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/3b56dd86-7d76-450b-b202-815073987311)
+
 
 ## Ortholog gene clustering of Bins
 
+![COG Category](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/d6332aff-ab38-4c87-a5d9-4bfed4c3fda0)
+
 ## Comparative genomics of bins
+
+![jVenn_chart](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/c1c52e9d-a01d-4eb5-80cc-db338bd18d50)
+
+![UpSetJS](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6142b8ce-202b-4bd2-93f7-71d21454419a)
