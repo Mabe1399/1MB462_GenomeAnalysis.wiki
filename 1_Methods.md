@@ -65,7 +65,6 @@ The next step of the project plan consist of realising a metagenomic Assembly of
 ## Assembly (Megahit)
 
 A metagonomic assembly consist of assembling the DNA reads into contigs which theoretically each of them should represent the different species genomes found in the samples. The Assembler used in the Project is Megahit, an assembler specifically designed to deal with large and complex metagenomic data using a succinct de Bruijn graphs (compressed version of the de Bruijn graph). 
-A detailed explanation of the Megahit Assembler is seen in the result ([see Result](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#metagenome-assembly)).
 
 To assess the best way to make the assembly, two different methods have been realised:
 
