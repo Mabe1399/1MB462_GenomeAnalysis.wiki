@@ -117,19 +117,57 @@ After the preprocessing, a metagenomic assembly has been realised using the DNA 
 | L50 | 37 128 | 21 215 | 13 987 |
 | L75 | 95 711 | 49 092 | 40 344 |
 
+_Table 1: MetaQuast result for Both methods._
+
 The Best way to compare is to combine the separated assembly together and finally align to the Combined assembly.
 
-the Total length for separated Assembly: $length_{D1} + length_{D3} = 95'542'768 + 120'479'536 = 216'022'304 bp$
+For example:
+
+the Total length for separated Assembly: $length_{D1} + length_{D3} = 95'542'768 + 120'479'536 = 216'022'304$ bp
 
 The total number of contig for separated Assembly: $nbr.Contig_{D1} + nbr.Contig_{D3} = 89'614 + 88'129 = 177'743$
 
+| Genome Statistics | Combined | D1 + D3 |
+| :---: | :---: | :---: |
+| # contigs | 190 394 | 177743 |
+| # contigs (>= 0 bp) | 346 472 | 328100 |
+| # contigs (>= 1000 bp) | 61 510 | 56052 |
+| # contigs (>= 5000 bp) | 3 941 | 3785 |
+| # contigs (>= 10000 bp) | 1 100 | 1108 |
+| # contigs (>= 25000 bp) | 204 | 191 |
+| # contigs (>= 50000 bp) | 55 | 56 |
+| Largest contig | 266 140 | 266 140 |
+| Total length | 231 304 568 | 216 022 304 |
+| Total length (>= 0 bp) | 291 644 549 | 274 347 279 |
+| Total length (>= 1000 bp) | 143 823 242 | 133 655 099 |
+| Total length (>= 5000 bp) | 41 599 652 | 40 820 111 |
+| Total length (>= 10000 bp) | 22 518 783 | 22 763 910 |
+| Total length (>= 25000 bp) | 9 767 207 | 9 595 484 |
+| Total length (>= 50000 bp) | 4 757 023 | 4 970 711 |
 
+_Table 2: Comparison between the total for both method._
+
+First, the N50 of the Combined assembly is higher than the one of D1 but still lower than D3. 
+
+Secondly, even by concatenating both separate assembly the numbers of bins and the total length formed is generally lower than the combined assembly.
+
+In conclusion, this can suggest that the combined assembly is a perfect compromise against doing separate assembly by increasing the coverage for the D1 environment. 
+
+In the paper, the difference might have been more obvious due to the use of 6 different sample which with 2 in this project shows lower difference.
 
 # Binning
 
 A Binning has been realised and 46 Bins have been produced. However not all of them might be actual species, to differentiate and select the best Bins an Evaluation has been made and the following results were seen:
 
-## Binning Evaluation (Percentage) 
+## Binning Evaluation
+
+The evaluation has been realised using CheckM which uses a certain workflow:
+
+First, CheckM use prodigal to identify genes in the bins. Then, it places the bins on a tree and uses the placement to determine genes that have to be in the bins.
+
+Finally, it looks for those genes using hmmer to search the bins and estimate completeness and contamination.
+
+The Result of the CheckM evaluation:
 
 | Bins | Marker Lineage | Completeness | Contamination |
 | :---: | :---: | :---: | :---: |
@@ -180,9 +218,19 @@ A Binning has been realised and 46 Bins have been produced. However not all of t
 | Bins_23 | root (UID1) | 4.17 | 0.00 |
 | Bins_9 | root (UID1) | 0.00 | 0.00 |
 
-_Table 2: Bin evaluation summary realised by CheckM_
+_Table 3: Bin evaluation summary realised by CheckM_
 
 See full Results of the Quality here : [CheckM Quality assessment](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/4572b4ddbeb47ee2f383792c462ee59f4a888e66/04_Binning/Bins_Evaluation/checkm_quality_assesment.txt)
+
+The table above present the quality evaluation of the different bins produced using different metrics. 
+
+The metrics used are:
+
+* Completeness : An estimate of the fraction of genes that are expected to be there which were actually found. 
+
+* Contamination : Based on identifying the number of single copy genes, that should only be there once.  
+
+A visual representation is shown below:
 
 ![bin_qa_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6b698fed-a24b-49cc-94ee-718e8a6327f4)
 _Plot 10: Visual representation of the Bin Quality, completeness (green), Contamination (yellow to red depending on the number of copy of the contaminant)_
@@ -195,7 +243,9 @@ The threshold is:
 * Completeness: >= 90%
 * Contamination: <= 5%
 
-Only four bins were then kept:
+Which means only the bins with more than 90% of expected gene and less than 5% of overrepresented gene are kept.
+
+in conclusion, only four bins were then kept:
 
 | Bin | Marker | Completeness | Contamination |
 | :---: | :---: | :---: | :---: | 
@@ -221,6 +271,9 @@ Below is a table summarising the annotation:
 
 _Table 4: Summary of the Annotation of Prokkar for each Bin._
 
+This table demonstrate that an important part of the features found in the annotation are "hypothetical protein" (non-predicted sequences that are identified only by open reading frames in sequenced genomes). This imply a big part of the bins genome is unidentified with no function assigned. 
+
+Such result corroborate with the expectations due to the nature of the project: the sample analysed belong to uncultivated bacterioplankton with assume poorly studied species.
 
 # Analysis of Expression level in different Bins/Taxa
 
