@@ -250,9 +250,14 @@ The result obtained for our Blast search (genus level) are:
 
 | Bin | whole 16S rRNA | identity % | V3 + V4 | identity % |
 | :---: | :---: | :---: | :---: | :---: |
-| Bin 5 |  | | Spongiibacter | 91.29 |
-| Bin 29 | | | Illumobacter | 93.67 |
+| Bin 5 | Thiohalobacter | 92.02 | Spongiibacter | 91.29 |
+| Bin 29 | Illumobacter | 94.91 | Illumobacter | 93.67 |
 
+_Table 5: Best Hit in the two different methodology._
+
+The identity percent for each Blast is around 90% which is not a high similarity especially when it comes to species level identification.
+
+For that reason, the "result" given by the Blast search has to be taken with precaution. 
 
 
 # Extra Analysis
