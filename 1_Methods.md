@@ -279,7 +279,7 @@ The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB
 
 The last step of the basic analysis in the project is the phylogonetic placement which is realised using Phylophlan.
 
-It will give assign a SGB (closest species-level genome bins) found in a specific database to each bin.
+It will assign a SGB (closest species-level genome bins) found in a specific database to each bin.
 
 Parameters:
 
@@ -306,9 +306,9 @@ As explained in the results, the [phylogenetic placement analysis](https://githu
 
 By looking further the annotation realised in the bins ([see Annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation)), Some interesting features have been found that have been useful to find a possible taxonomy for our Bins. 
 
-Bins 5 and 29 have shown partial 16S rRNA sequence in their annotation. 16S rRNA are mostly used in taxonomic identification in Bacteria due to their highly conserved sequences and the presence of hyper variable regions (9 regions) which some of them allows to find a taxa to the genus level !
+Bins 5 and 29 have shown partial 16S rRNA sequence in their annotation: 16S rRNA are mostly used in taxonomic identification in Bacteria due to their highly conserved sequences and the presence of hyper variable regions (9 regions) which some of them allows to find a taxa to the genus level !
 
-The partial 16S rRNA of the bins has then been blast against a 16S rRNA database. first, using the whole 16S sequence and secondly using only the hyper variable region V3 and V4. 
+The partial 16S rRNA of the bins has then been blast against a 16S rRNA database (NCBI database). first, using the whole 16S sequence and secondly using only the hyper variable region V3 and V4. 
 
 # Extra Analysis 
 
@@ -340,7 +340,7 @@ samtools coverage $tmpdir/Bins_${x}_D1.bam > $tmpdir/Bins_${x}_D1_stats.txt
 ```
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/08_ExtraAnalysis_DNA_Mapping_Abundance_script.sh))
 
-After running the alignment, the relative abundance can be assessed using the nbr. of DNA reads mapped per environment and then normalised with the total costings length per Bin using R ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/e40191697ad8dfc5e02b98ed3728a54e7f913714/scripts/Abundance.R)).
+After running the alignment, the relative abundance can be assessed using the nbr. of DNA reads mapped per environment and then normalised with the total contigs length per Bin using R ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/e40191697ad8dfc5e02b98ed3728a54e7f913714/scripts/Abundance.R)).
 
 ## EggNOGmApper Extra Annotation
 
@@ -372,7 +372,7 @@ This gave us most of the information needed for the following extra analysis due
 
 ## Metabolic pathway reconstructions for chosen bins
 
-The reconstruction of chosen pathway was realised in Bin 12 by using the ko identifiers (from Kegg Database) given in the eggNOG annotation file for the query getting actual gene names.
+The reconstruction of chosen pathway was realised in Bin 12 by using the ko identifiers (from Kegg Database) given in the eggNOG annotation file for the query having gene names.
 
 The text file ([see here](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/0c93abc5ff1235d8f1da92d25e792fe4c1735eb1/08_Extra_Analysis/Metabolic_Reconstruction/Ko_identifiers_Bin_12.txt)) produced has been inputed in the [KEGG mapper web tool](https://www.genome.jp/kegg/mapper/) to reconstruct the metabolic pathway present.
 
@@ -390,7 +390,7 @@ The R script used can be seen [here](https://github.com/Mabe1399/1MB462_GenomeAn
 
 A comparative genomics analysis has been realised using [OrthoVenn](https://orthovenn3.bioinfotoolkits.net) which gave an insight in the shared orthologs between bins.
 
-OrthoVenn can use two different  orthologous gene clusters identification algorithms, OrthoMCL and OrthoFinder. 
+OrthoVenn can use two different orthologous gene clusters identification algorithms, OrthoMCL and OrthoFinder. 
 
 In this Project OrthoFinder has been preferred due to is phylogeny based algorithm which in our case might be more interesting.
 
