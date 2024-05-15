@@ -277,9 +277,20 @@ Such result corroborate with the expectations due to the nature of the project: 
 
 # Analysis of Expression level in different Bins/Taxa
 
-![Heatmap_expression](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/bd4668de-1479-443c-8fb7-864b3ce8486b)
+As explained in the methodology the RNA reads have been mapped against the annotated Bins and counted to assess gene expression for each bins between environment (Oxic/Hypoxic).
 
-[Interactive version](http://127.0.0.1:7118) 
+The gene expression of all the bins has been combined into a heatmap to visualise the difference in expression between environment but also between bins in shared genes.
+
+![Heatmap_expression](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/bd4668de-1479-443c-8fb7-864b3ce8486b)
+_Plot 10: Heatmap of the gene expression (logged count) per Bin, NA shows as black, non expressed as white and the expression from blue to red (low-high) separated by the number of bins sharing the gene._
+
+By using the [Interactive version](http://127.0.0.1:7118) of the heatmap, the gene expression can be observed in detail.
+
+Overall, the Hypoxic environement seem to have way more expressed genes compare to the Oxic environment, the only bin which doesn't seem to follow this pattern is bin 16 with a fairly smaller amount of expression .
+
+One hypothesis could be that the Bins are possible aneorobic bacteria and the genes expressed are involved in the specific metabolic pathway involved in bacteria survival in the environment (methane metabolism, Nitrate metabolism for example).
+
+Further investigation could be done to link highly expressed genes to their implication in the bacteria metabolism.
 
 # Phylogenetic Placement
 
@@ -301,12 +312,14 @@ We can observe that our Bins don't match any SGB in the SGB.Jan21 database but a
 
 ## Extra research for taxonomic ID
 
+As explained in the methods, further research can be done using the 16S rRNA found in Bin 5 and 29 against the NCBI 16S rRNA database using BLAST.
+
 The result obtained for our Blast search (genus level) are: 
 
 | Bin | whole 16S rRNA | identity % | V3 + V4 | identity % |
 | :---: | :---: | :---: | :---: | :---: |
 | Bin 5 | Thiohalobacter | 92.02 | Spongiibacter | 91.29 |
-| Bin 29 | Illumobacter | 94.91 | Illumobacter | 93.67 |
+| Bin 29 | Illumatobacter | 94.91 | Illumatobacter | 93.67 |
 
 _Table 5: Best Hit in the two different methodology._
 
@@ -314,6 +327,13 @@ The identity percent for each Blast is around 90% which is not a high similarity
 
 For that reason, the "result" given by the Blast search has to be taken with precaution. 
 
+But if the genus found are assumed as correct they are then:
+
+Bin 5 might be a bacteria from the genus Spongiibacter which corroborate the belonging to Gammaproteobacteria initially assigned by CheckM. Members of the genus have been found in seawater.
+
+Bin 29 might be a Illumatobacter, a aerobic bacteria, which species of the genus have been found only recently in soil studies.
+
+Unfortunately both genus, have only been poorly studied and only a few information have been found.
 
 # Extra Analysis
 
@@ -328,8 +348,13 @@ The Extra Analysis done are:
 
 ## Abundance of different Bins
 
+The first extra analysis realised gives more insight in the relative abundance of the different Bins in relation to the different environment.
+
 ![Abundance_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/160e11d0-f12c-42b5-9c36-3671f1884188)
 
+_Plot 11: Relative abundance (nor.reads mapped divided by the Total contig length) of the bins per environment._
+
+The relative abundance plot shows an overall higher  abundance of the bins(species) but one detail very striking is the huge gap between envirronment in the bin 5. One guess would be that bin 5 is highly influenced by the environment in this case hypoxic which indicate the presence of unusual pathway to be able to survive this environment (e.g. methane metabolism ).
 
 ## Metabolic Reconstruction of Bin
 
