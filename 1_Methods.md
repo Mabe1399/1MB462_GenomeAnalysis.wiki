@@ -300,6 +300,16 @@ phylophlan_assign_sgbs \
 ```
 The actual script can be seen here ([see script](https://github.com/Mabe1399/1MB462_GenomeAnalysis/blob/f71da97dcbf8ff9b23721d3d35b5140720efc243/scripts/07_Phylogeny_script.sh))
 
+## Extra Analysis for Taxonomic placement
+
+As explained in the results, the [phylogenetic placement analysis](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results/_edit#phylogenetic-placement) using phylophlan was not conclusive. For that reason, some extra Analysis has been realised. 
+
+By looking further the annotation realised in the bins ([see Annotation](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#functional-annotation)), Some interesting features have been found that have been useful to find a possible taxonomy for our Bins. 
+
+Bins 5 and 29 have shown partial 16S rRNA sequence in their annotation. 16S rRNA are mostly used in taxonomic identification in Bacteria due to their highly conserved sequences and the presence of hyper variable regions (9 regions) which some of them allows to find a taxa to the genus level !
+
+The partial 16S rRNA of the bins has then been blast against a 16S rRNA database. first, using the whole 16S sequence and secondly using only the hyper variable region V3 and V4. 
+
 # Extra Analysis 
 
 Added to the project a couple of extra Analysis could be realised. They have been made using some additional software like OrthoVenn and EggNOGmapper which the methodology is gonna be described.
