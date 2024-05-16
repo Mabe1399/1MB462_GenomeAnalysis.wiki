@@ -352,15 +352,33 @@ The first extra analysis realised gives more insight in the relative abundance o
 
 ![Abundance_plot](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/160e11d0-f12c-42b5-9c36-3671f1884188)
 
-_Plot 11: Relative abundance (nor.reads mapped divided by the Total contig length) of the bins per environment._
+_Plot 11: Relative abundance (nbr.reads mapped divided by the Total contig length) of the bins per environment._
 
-The relative abundance plot shows an overall higher  abundance of the bins(species) but one detail very striking is the huge gap between envirronment in the bin 5. One guess would be that bin 5 is highly influenced by the environment in this case hypoxic which indicate the presence of unusual pathway to be able to survive this environment (e.g. methane metabolism ).
+The relative abundance plot shows an overall higher  abundance of the bins(species) in an hypoxic environment (D3) but one detail very striking is the big difference in relative abundance between environment in the bin 5. One guess would be that bin 5 is highly influenced by the environment in this case hypoxic which indicate a possible anoxic adapted bacteria but this abnormally high difference could be also explained by an entirely non presence of the bin in the oxic environment and the reads observed might just be noise such interpretation could be confirmed by looking at the actual coverage and nature of the reads mapped against bin 5.
 
-## Metabolic Reconstruction of Bin
+
+Another interesting observation is the higher abundance of bin 12 as well, that could be also due to the same reason as Bin 5.
+
+Unfortunately, due to the methodology used to create this relative abundance (very biased method), we cannot avoid the possibility that the entire difference between environment might be bias.
+
+## Metabolic Reconstruction of Bin 12
+
+The metabolic reconstruction analysis was realised principally in Bin 12. There is no particular reason of using this bin for the analysis except a possible more Anoxic respiration mechanism found in the bin due to the possible higher presence (abundance) of bin 12 in the Hypoxic environment (D3) as explained above. Such analysis could have been done in any Bin to visualise the possible metabolic pathway in plays in the different bins.
 
 ![map01100_20240515_102208](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/e5a1ba7a-6d65-40df-b3be-7381da95abb7)
 
+_Figure 1: Overall Metabolic reconstruction of Bin 12 with complete pathway (bright red) and the incomplete pathway (transparent red)_
+
+The figure 1 represent the entire metabolic reconstruction of the Bin with the complete pathway (all the genes are found in the bin) in the front in red and the incomplete pathway (who misses some genes in the pathway) in the background in red.
+
+Such figure is hard to interpret due to his high complexity but is appreciated to have for an overall appraisal of the reconstruction (too few reconstructed pathway would have indicated something is odd).
+
+But to actually assess some important feature in the Bin, it is advised to focus to specific pathway. For this project, One of the most interesting feature might be metabolic mechanism involved in anaerobic respiration such as methane metabolism. 
+
 ![map00680_20240515_162343](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/3b56dd86-7d76-450b-b202-815073987311)
+_Figure 2: Reconstruction of the methane metabolic pathway in Bin 12 including any incomplete pathway.
+
+It is interesting to observe that in the case of the methane metabolic pathway, an important amount of the genes involved have been found in the bin which can clearly indicate a possible anaerobic characteristic is present in the bin.
 
 
 ## Ortholog gene clustering of Bins
