@@ -81,7 +81,7 @@ _Table 3: List of the softwares used in the project_
  | 06/05 | Extra Analysis (Abundance of Bins) | Optional | BWA | 4h |
  | 08/05 | Phylogeny | Complete | Phylophlan | 4h |
  | 13/05 | Extra Analysis | Optional | --- | 4h |
- | 15/05 | Wiki | Incomplete | Github | 4h |
+ | 15/05 | Wiki | Complete | Github | 4h |
 
 _Table 4: Time Frame of the different steps in the Project with checkpoints date._
 
