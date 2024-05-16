@@ -401,6 +401,24 @@ The Bins 12 and 29 seem to have similar representation between them which are no
 
 ## Comparative genomics of bins
 
+The last Analysis realised is a comparative genomic analysis across the bins to visualise the number of shared orthologs in the bins. This has been done following the methods described.
+
 ![jVenn_chart](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/c1c52e9d-a01d-4eb5-80cc-db338bd18d50)
 
+_Plot 13: Venn diagram of the shared orthologs between the bins realised with OrthoVenn._
+
+There is a total of 365 orthologs shared by all the bins which is a high amount (Around 1/3 or even more of the total for some bins) but the most interesting observation is to compare bin per bin.
+
+Which can be done by observing the plot 14. which ordered the cluster amount per highest to lowest.
+ 
 ![UpSetJS](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/6142b8ce-202b-4bd2-93f7-71d21454419a)
+
+_Plot 14: UpSetJS representation of the orthologs across bins realised with OrthoVenn._
+
+The UpSetJS plot (plot 14) confirms the high similarity between all the bins (biggest cluster) but give some detail. the similarity between the bins seem to be higher between bin 5, 29 and 16, then between 5 and 16 which implies shared an overall similarity in orthologs in these bins but some specific ortholgs belong only to bin 5 and 16. 
+
+Then the Bin 16 seems to have the highest number of specific genes. This could be the presence of very specific characteristic in the organism.
+
+# Conclusions
+
+In conclusions, 
