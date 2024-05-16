@@ -383,7 +383,21 @@ It is interesting to observe that in the case of the methane metabolic pathway, 
 
 ## Ortholog gene clustering of Bins
 
+The Ortholog gene clustering is an attempt of classify genes per their relation to one ancestral gene (vertical descent).
+
+As explained in the methods, the genes have been clustered by categories which represent their functions in the organism.
+
 ![COG Category](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/d6332aff-ab38-4c87-a5d9-4bfed4c3fda0)
+
+_Plot 12: Barplot representing the percentage of genes present in the different cluster category in the bins._
+
+All the bins seem to have the same Category has their most represented cluster (Category J), which following the documentation seem to be involved in Translation, Ribosomal structure and biogenesis. This is to be expected due to the high importance of such features to the replication and survival of the organism.
+
+Bin 5 seem to have two other well represented category which are C and S. Category C is involved in energy production and conversion which imply a higher involvement in different energy production (methane, oxygen or Nitrate). The most intriguing is the representation of the S category which has no known function yet that could give some interesting perspective that Bin 5 is a highly unstudied bacteria with multiple unstudied metabolic processes.
+
+Bin 16 show a high representation of genes clustered as involved in coenzyme transport and metabolism (category H) which are involved in multiple important processes such as the respiratory chain. It would be interesting to investigate the genes found in this category to observe in which processes they are involved in. This could probably lead to, if the genes are involved in respiratory processes, describe the characteristic of the bacteria represented by bin 16 as an aerobic bacteria.
+
+The Bins 12 and 29 seem to have similar representation between them which are not very conclusive.
 
 ## Comparative genomics of bins
 
