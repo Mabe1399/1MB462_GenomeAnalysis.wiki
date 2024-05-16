@@ -233,10 +233,17 @@ Another way might to use a different annotation software to compare with.
 
 __38. How precise are the taxonomic IDs you got?__
 
+The Result gotten by Phylophlan were inconclusive which is why some extra work has been done but only for two Bins ([see Result](https://github.com/Mabe1399/1MB462_GenomeAnalysis/wiki/2_Results#extra-research-for-taxonomic-id)). 
+
+If compared to CheckM the level of assignment is better (genus-level) But the result has to be taken lightly due to the unorthodox method use to draw them.
 
 __a. How could you improve them?__
 
+We could further look through multiple databases for Phylophlan but also for the Blast search (Mainly aim the curated one). But it is expected to not find the most precise taxonomy due to the nature of our sample (poorly studied species).
+
 __b. What are the implications of erroneous IDs to the analyses?__
+
+Erroneous IDs is a problem because we don't want to end up with wrong conclusions about organisms that might not even belong to this environment.
 
 ## Mapping
 
@@ -299,4 +306,12 @@ As mentioned in the paper, it is not possible to do a differential expression an
 
 __50. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?__
 
+![Barplot gene count](https://github.com/Mabe1399/1MB462_GenomeAnalysis/assets/146963901/d1ac5bdc-e4de-47f8-a01d-d95935740f5c)
 
+_Plot: Barplot of the count per genes in Bin 5 for each environment (D1/D3)_
+
+The plot describe the distribution of count for bin 5 as example, we observe quite a big fluctuation.
+
+As we explained previously, some reads can be mapped incorrectly in case of a repeated sequence or even errors because of mismatches, this indicates us that genes with little reads are likely to be erroneous. 
+
+Furthermore the threshold should not be the same in every bin because as we know some bins are possibly more present than others in the sample. There is also a difference in gene length which also brings a new parameter to take into account.
