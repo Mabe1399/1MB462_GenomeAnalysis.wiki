@@ -421,4 +421,18 @@ Then the Bin 16 seems to have the highest number of specific genes. This could b
 
 # Conclusions
 
-In conclusions, 
+To summarise, the multiple analysis run allow us to have a better understanding of the bacterioplankton found in the "Dead zones" of the northern gulf of Mexico (D1/D3) but also to differentiate between Hypoxic and Oxic environments.
+
+Due to the time limitation, the deepness of the analysis was limited which restricts the number of conclusions that could been drawn. But some general assumptions still can be assessed: 
+
+Bin 5: The bin might represent at the genus-level Thiolabacter or Spongiibacter but is definitely part of Gammaproteobacteria, member of Gammaproteobacteria are described has having very diverse metabolism which corroborate the findings found in relative Abundance (most Hypoxic), Orthologous cluster and Gene expression. 
+
+Bin 12: The result found was inconclusive for the taxonomic placement (only Bacteria) but some information can still be found. The Bin seems more abundant in the hypoxic environment which is corroborate by the gene expression. The metabolic reconstruction shows also multiple pathway involved in Chemolithoautotrophic metabolism (Methane metabolism and Nitrate metabolism). 
+
+Bin 16: The result found was also inconclusive for the taxonomic placement (only Bacteria) but on the contrary of Bin 12, only few information could be assessed. The gene expression was very low in both environment, The orthologous clustering did gave interesting result with the cluster related to coenzyme transport and metabolism highly present which has to be investigated further to draw any definitive conclusions concerning his implication.
+
+Bin 29: The bin might represent at the genus-level Illumatobacter, an aerobic type of bacteria genus, which might explain the relative abundance in both environment (The least abundant) but also the even result when it comes to gene expression.
+
+However, The results have all to be taken lightly in consideration of the probable low quality and partial sample (compare to the paper) used in the project but also the limited time allow to make the project.
+
+Finally, multiple additional analysis (e.g. Metabolic reconstruction in all the bin) could have been done and also visualisation tools (e.g. Circos, which I missed time to make) to allow us to interpret the result better and get more accuracy.
